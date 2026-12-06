@@ -60,9 +60,6 @@ export function Footer() {
                   <Link href={i.href}>{i.label}</Link>
                 </li>
               ))}
-              <li>
-                <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>
-              </li>
             </ul>
           </nav>
 

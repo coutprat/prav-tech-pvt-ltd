@@ -112,12 +112,6 @@ export function OrganizationJsonLd() {
             email: site.enquiryEmail,
             areaServed: ["IN", "US", "EU"],
             availableLanguage: ["en"]
-          },
-          {
-            "@type": "ContactPoint",
-            contactType: "human resources",
-            email: site.careersEmail,
-            areaServed: ["IN"]
           }
         ],
         address: {

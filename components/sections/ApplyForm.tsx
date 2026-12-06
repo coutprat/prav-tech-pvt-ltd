@@ -18,7 +18,7 @@ const ACCEPT = ".pdf,.doc,.docx";
  * repository than a formatted document, and insisting on a PDF filters for
  * the wrong thing.
  *
- * Nothing is stored: the file is attached to one email to careers@ and
+ * Nothing is stored: the file is attached to one email to inquiry@ and
  * dropped. The form says so, because a candidate handing over a CV is handing
  * over personal data and is entitled to know where it lands.
  */

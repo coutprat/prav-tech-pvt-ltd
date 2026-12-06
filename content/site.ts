@@ -9,8 +9,8 @@
 export const site = {
   /** Enquiries from the contact and project forms. */
   enquiryEmail: "inquiry@praversetech.com",
-  /** CVs and hiring questions. */
-  careersEmail: "careers@praversetech.com",
+  /** CVs and hiring questions go to the same inbox as enquiries. */
+  careersEmail: "inquiry@praversetech.com",
 
   /**
    * WhatsApp number in international format, digits only, no + or spaces.

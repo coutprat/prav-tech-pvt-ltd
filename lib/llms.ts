@@ -32,7 +32,6 @@ function keyFacts(): string[] {
     ["Founded", `Work began in ${FACTS.ideaFrom}; ${FACTS.legalName} incorporated in ${FACTS.incorporated}`],
     ["Website", FACTS.url],
     ["Email (enquiries)", FACTS.enquiryEmail],
-    ["Email (careers)", FACTS.careersEmail],
     ["Office hours", FACTS.hours],
     ["Phone", FACTS.phone],
     ["CIN", FACTS.cin],
