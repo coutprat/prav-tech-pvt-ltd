@@ -73,12 +73,6 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt>Careers</dt>
-                <dd>
-                  <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a>
-                </dd>
-              </div>
-              <div>
                 <dt>Registered office</dt>
                 <dd>
                   <Verify id="registered-address" />

@@ -7,7 +7,7 @@ import { jobs } from "@/content/jobs";
  * Job application endpoint.
  *
  * Takes multipart/form-data rather than JSON, because of the CV. The file is
- * validated, held in memory, attached to one email to careers@ and then
+ * validated, held in memory, attached to one email to inquiry@ and then
  * dropped — nothing is written to disk and nothing is stored. That is a
  * deliberate choice: a CV is personal data under both the DPDP Act and the
  * GDPR, and the safest store is the one that does not exist. The privacy
@@ -177,7 +177,7 @@ export async function POST(request: Request) {
 
     await transporter.sendMail({
       from: `"Praverse careers" <${required("SMTP_USER")}>`,
-      to: process.env.CAREERS_TO ?? required("ENQUIRY_TO"),
+      to: required("ENQUIRY_TO"),
       replyTo: `"${data.name}" <${data.email}>`,
       subject: `Application — ${job.title} — ${data.name}`,
       text: lines,
@@ -191,7 +191,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "We could not send that just now. Please email careers@praversetech.com directly."
+          "We could not send that just now. Please email inquiry@praversetech.com directly."
       },
       { status: 502 }
     );
