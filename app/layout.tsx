@@ -11,7 +11,6 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ScrollMotion } from "@/components/layout/ScrollMotion";
 import { Pointer } from "@/components/layout/Pointer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { Welcome, welcomeScript } from "@/components/layout/Welcome";
 import { company } from "@/content/company";
 import { OrganizationJsonLd, SiteJsonLd } from "@/components/seo/JsonLd";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -91,21 +90,18 @@ export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // The pre-paint scripts below set attributes on <html> before React
-    // hydrates; that difference is intended, not a mismatch.
+    // Client scripts set attributes on <html> (scroll and motion state)
+    // around hydration; that difference is intended, not a mismatch.
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Decides before paint whether the opening curtain is shown at all. */}
-        <script dangerouslySetInnerHTML={{ __html: welcomeScript }} />
         <OrganizationJsonLd />
         <SiteJsonLd />
       </head>
       <body>
-        <Welcome />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
