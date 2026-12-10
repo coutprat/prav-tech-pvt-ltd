@@ -76,9 +76,7 @@ export function GlassStack({ panes }: { panes: StackPane[] }) {
           </Link>
         ))}
         <div className="stack__beam" aria-hidden="true">
-          {panes.map((p, i) => (
-            <i key={p.id} style={{ "--i": i } as CSSProperties} />
-          ))}
+          <i />
         </div>
       </div>
     </div>

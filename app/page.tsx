@@ -63,7 +63,11 @@ export default function HomePage() {
           <div className="hero__copy">
             <p className="eyebrow">AI engineering · {locations.hq}</p>
             <h1 className="h-xl">
-              Intelligence, <span className="grad">engineered</span> for industry.
+              {["Intelligence,", "engineered", "for", "industry."].map((w, i) => (
+                <span key={w} className={i === 1 ? "w grad" : "w"} style={{ "--w": i } as CSSProperties}>
+                  {w}{" "}
+                </span>
+              ))}
             </h1>
             <p className="lede">{company.oneLiner}</p>
             <div className="row">
@@ -90,7 +94,7 @@ export default function HomePage() {
         </div>
         <div className="lines">
           {businessLines.map((l) => (
-            <Tilt key={l.id} className="rise" style={{ "--acc": COLOUR[l.id] } as CSSProperties}>
+            <Tilt key={l.id} className="rise rise--deep" style={{ "--acc": COLOUR[l.id] } as CSSProperties}>
               <Link href={l.href} className="line glass">
                 <span className="line__glow" aria-hidden="true" />
                 <span className="line__top lift">

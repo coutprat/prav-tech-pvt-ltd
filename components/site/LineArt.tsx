@@ -26,6 +26,7 @@ export function LineArt({ id }: { id: LineId }) {
         <path d="M152 38l18 22-18 22-18-22z" fill="currentColor" fillOpacity=".25" />
         <circle cx="220" cy="60" r="12" fill="currentColor" />
         <path d="M82 60h14M89 53v14" strokeWidth="2" />
+        <circle className="la-run" cx="20" cy="60" r="5" fill="#fff" stroke="none" />
       </svg>
     );
   }
@@ -35,10 +36,10 @@ export function LineArt({ id }: { id: LineId }) {
       <svg {...common}>
         <rect x="30" y="10" width="110" height="100" rx="12" />
         <path d="M48 34h74M48 52h58M48 88h40" opacity=".55" />
-        <path d="M48 70h74" strokeWidth="6" />
+        <path className="la-scan" d="M48 70h74" strokeWidth="6" />
         <path d="M140 70h34" opacity=".6" />
         <circle cx="196" cy="70" r="22" fill="currentColor" fillOpacity=".2" />
-        <path d="M186 70l8 8 14-16" />
+        <path className="la-tick" d="M186 70l8 8 14-16" pathLength={1} />
       </svg>
     );
   }
@@ -48,7 +49,7 @@ export function LineArt({ id }: { id: LineId }) {
     return (
       <svg {...common} strokeWidth={7}>
         {bars.map((h, i) => (
-          <path key={i} d={`M${16 + i * 16} ${60 - h / 2}v${h}`} opacity={0.45 + (h / 100) * 0.55} />
+          <path key={i} className="la-bar" style={{ animationDelay: `${(i % 5) * -0.23}s` }} d={`M${16 + i * 16} ${60 - h / 2}v${h}`} opacity={0.45 + (h / 100) * 0.55} />
         ))}
       </svg>
     );
@@ -59,7 +60,7 @@ export function LineArt({ id }: { id: LineId }) {
       {[24, 48, 72, 96].map((y, i) => (
         <g key={y}>
           <path d={`M10 ${y}h220`} opacity=".4" />
-          <path d={`M${40 + i * 38} ${y}h46`} strokeWidth="6" />
+          <path className="la-lane" style={{ animationDuration: `${1.6 + i * 0.35}s` }} d={`M0 ${y}h46`} strokeWidth="6" />
         </g>
       ))}
     </svg>
