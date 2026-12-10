@@ -6,6 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { businessLines, company, howWeWork, mennie, people, pillars } from "@/content/company";
 import { site, locations } from "@/content/site";
 import { thesis } from "@/content/thesis";
+import { Scramble } from "@/components/fx/Scramble";
 import { GlassStack, type StackPane } from "@/components/fx/GlassStack";
 import { FilmWindow } from "@/components/fx/FilmWindow";
 import { Tilt } from "@/components/fx/Tilt";
@@ -59,9 +60,12 @@ export default function HomePage() {
   return (
     <>
       <section className="hero wrap">
+        <div className="hero__floor" aria-hidden="true" />
         <div className="hero__grid">
           <div className="hero__copy">
-            <p className="eyebrow">AI engineering · {locations.hq}</p>
+            <p className="eyebrow">
+              <Scramble text={`AI engineering · ${locations.hq}`} />
+            </p>
             <h1 className="h-xl">
               {["Intelligence,", "engineered", "for", "industry."].map((w, i) => (
                 <span key={w} className={i === 1 ? "w grad" : "w"} style={{ "--w": i } as CSSProperties}>
@@ -79,8 +83,8 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="hero__meta">
-              <span className="mono">Written plan in two business days</span>
-              <span className="mono">India · US · Europe</span>
+              <Scramble className="mono" text="Written plan in two business days" delay={900} />
+              <Scramble className="mono" text="India · US · Europe" delay={1200} />
             </div>
           </div>
           <GlassStack panes={PANES} />
@@ -95,7 +99,7 @@ export default function HomePage() {
         <div className="lines">
           {businessLines.map((l) => (
             <Tilt key={l.id} className="rise rise--deep" style={{ "--acc": COLOUR[l.id] } as CSSProperties}>
-              <Link href={l.href} className="line glass">
+              <Link href={l.href} className="line glass holo">
                 <span className="line__glow" aria-hidden="true" />
                 <span className="line__top lift">
                   <span className="mono" style={{ color: "var(--acc)" }}>

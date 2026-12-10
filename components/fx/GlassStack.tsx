@@ -59,6 +59,9 @@ export function GlassStack({ panes }: { panes: StackPane[] }) {
     <div className="stack" ref={ref}>
       <div className="stack__space">
         <div className="stack__floor" aria-hidden="true" />
+        <div className="stack__ring" aria-hidden="true" />
+        <div className="stack__ring stack__ring--b" aria-hidden="true" />
+        <div className="stack__scan" aria-hidden="true" />
         {panes.map((p, i) => (
           <Link
             key={p.id}
@@ -66,7 +69,8 @@ export function GlassStack({ panes }: { panes: StackPane[] }) {
             className="pane glass"
             style={{ "--i": i, "--acc": p.colour } as CSSProperties}
           >
-            <span className="pane__n">{p.n}</span>
+            <i className="energy" aria-hidden="true" />
+            <span className="pane__n">LAYER {p.n}</span>
             <span className="pane__top">
               <span className="pane__name">{p.title}</span>
               <span className="pane__art" aria-hidden="true">

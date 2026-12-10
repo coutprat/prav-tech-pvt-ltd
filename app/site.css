@@ -698,6 +698,236 @@ svg {
     background 0.25s ease;
 }
 
+/* ---------------------------------------------------------------- futurism */
+
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* A thread of light that runs round the edge of a panel. */
+.energy {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--ang), transparent 0 62%, var(--acc, var(--teal)) 78%, #fff 84%, var(--acc, var(--teal)) 90%, transparent 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: spin-ang 5s linear infinite;
+  animation-delay: calc(var(--i, 0) * -1.2s);
+  filter: drop-shadow(0 0 6px var(--acc, var(--teal)));
+}
+@keyframes spin-ang {
+  to {
+    --ang: 360deg;
+  }
+}
+
+/* Holographic sheen: a band of spectrum that slides across glass under the pointer. */
+.holo {
+  background-image:
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(95, 224, 200, 0.14) 36%,
+      rgba(160, 140, 255, 0.16) 46%,
+      rgba(255, 184, 102, 0.1) 54%,
+      transparent 70%
+    );
+  background-size: 260% 100%;
+  background-position: calc(var(--mx, 50%) * 1) 0;
+  background-repeat: no-repeat;
+}
+
+/* The gradient word in a headline keeps moving. */
+.grad {
+  background-size: 220% 100%;
+  animation: grad-run 7s ease-in-out infinite alternate;
+}
+@keyframes grad-run {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* A lit grid floor that runs to the horizon under the hero. */
+.hero__floor {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 100vw;
+  height: 46%;
+  translate: -50% 0;
+  z-index: -1;
+  perspective: 520px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+}
+.hero__floor::before {
+  content: "";
+  position: absolute;
+  inset: -60% -50% 0 -50%;
+  background-image:
+    linear-gradient(rgba(95, 224, 200, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 162, 255, 0.3) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform: rotateX(74deg);
+  transform-origin: 50% 100%;
+  animation: floor-run 3.2s linear infinite;
+}
+@keyframes floor-run {
+  to {
+    background-position: 0 72px, 0 0;
+  }
+}
+
+/* Rings that orbit the stack, and a scanner plane that sweeps through it. */
+.stack__ring {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  border: 1px solid rgba(95, 224, 200, 0.4);
+  border-left-color: transparent;
+  border-bottom-color: rgba(90, 162, 255, 0.15);
+  box-shadow: 0 0 18px rgba(95, 224, 200, 0.18);
+  transform: translateZ(138px);
+  animation: ring-spin 14s linear infinite;
+  pointer-events: none;
+}
+.stack__ring--b {
+  inset: -36%;
+  border-color: rgba(160, 140, 255, 0.32);
+  border-right-color: transparent;
+  border-top-color: transparent;
+  border-style: dashed;
+  transform: translateZ(40px);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+@keyframes ring-spin {
+  to {
+    rotate: z 360deg;
+  }
+}
+.stack__scan {
+  position: absolute;
+  inset: -4%;
+  border-radius: 30px;
+  border: 1px solid rgba(190, 245, 255, 0.85);
+  background: linear-gradient(135deg, rgba(95, 224, 200, 0.1), transparent 60%);
+  box-shadow:
+    0 0 24px rgba(95, 224, 200, 0.55),
+    inset 0 0 30px rgba(95, 224, 200, 0.18);
+  pointer-events: none;
+  animation: scan-z 5.6s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+@keyframes scan-z {
+  from {
+    translate: 0 0 -50px;
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    translate: 0 0 calc(3 * (92px + var(--open) * 64px) + 60px);
+    opacity: 0.15;
+  }
+}
+.pane__n {
+  letter-spacing: 0.18em;
+}
+
+/* The instrument frame round the viewport (components/fx/Hud.tsx). */
+.hudframe {
+  position: fixed;
+  inset: 14px;
+  z-index: 40;
+  pointer-events: none;
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(200, 235, 255, 0.55);
+}
+.hudframe__c {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(160, 230, 255, 0.5);
+}
+.hudframe__c[data-c="tl"] {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.hudframe__c[data-c="tr"] {
+  right: 0;
+  top: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+.hudframe__c[data-c="bl"] {
+  left: 0;
+  bottom: 0;
+  border-right: 0;
+  border-top: 0;
+}
+.hudframe__c[data-c="br"] {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+}
+.hudframe__left {
+  position: absolute;
+  left: 8px;
+  bottom: 34px;
+  display: flex;
+  gap: 18px;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.hudframe__right {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.hudframe__rail {
+  width: 1px;
+  height: 120px;
+  background: rgba(160, 230, 255, 0.18);
+}
+.hudframe__rail i {
+  display: block;
+  width: 3px;
+  margin-left: -1px;
+  height: 100%;
+  transform-origin: top;
+  transform: scaleY(0);
+  background: linear-gradient(var(--teal), var(--blue));
+  box-shadow: 0 0 10px var(--teal);
+}
+@media (max-width: 1100px) {
+  .hudframe {
+    display: none;
+  }
+}
+
 /* --------------------------------------------------------------------- nav */
 
 .nav {

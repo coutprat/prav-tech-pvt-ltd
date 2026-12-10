@@ -5,6 +5,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Aurora } from "@/components/fx/Aurora";
 import { Cursor } from "@/components/fx/Cursor";
+import { Hud } from "@/components/fx/Hud";
 import { whatsappHref } from "@/content/site";
 import { company } from "@/content/company";
 import { OrganizationJsonLd, SiteJsonLd } from "@/components/seo/JsonLd";
@@ -86,6 +87,7 @@ export default function RootLayout({
         </a>
         <Aurora />
         <Cursor />
+        <Hud />
         <Nav />
         <main id="main">{children}</main>
         <Footer />
