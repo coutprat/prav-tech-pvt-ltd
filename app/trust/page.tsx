@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import { brief } from "@/lib/answers";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
-import { PrismMark } from "@/components/pv/LineVisuals";
+import { PrismMark } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { Verify, isWithheld } from "@/components/ui/Verify";
-import { CtaBand, Figure, Note, PageHero, Rows, Section, SectionHead } from "@/components/pv/kit";
-import { Flow } from "@/components/pv/Flow";
+import { Verify, isWithheld } from "@/components/widgets/Verify";
+import { CtaBand, Figure, Note, PageHero, Rows, Section, SectionHead } from "@/components/site/kit";
+import { Flow } from "@/components/site/Flow";
 import { siteFacts, subProcessors } from "@/content/trust";
 import { site } from "@/content/site";
 import { company } from "@/content/company";
-import "./trust.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Trust",
@@ -239,7 +238,7 @@ export default function TrustPage() {
             </>
           }
         />
-        <div className="tr-prose pv-body">
+        <div className="tr-prose body">
           <p>
             If you believe you have found a security problem in this site or anything we have
             built, write to{" "}

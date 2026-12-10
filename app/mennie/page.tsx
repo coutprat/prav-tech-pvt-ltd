@@ -3,16 +3,15 @@ import { brief } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
 import { weDo } from "@/content/wedo";
 import Link from "next/link";
-import { BigSteps, CapWall, Statement, wallFromWeDo } from "@/components/pv/kit3";
-import { MennieVisual } from "@/components/pv/LineVisuals";
+import { BigSteps, CapWall, Statement, wallFromWeDo } from "@/components/site/kit";
+import { MennieVisual } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { MennieFilm } from "@/components/sections/MennieFilm";
-import { WaitlistForm } from "@/components/sections/WaitlistForm";
+import { MennieFilm } from "@/components/site/Film";
+import { WaitlistForm } from "@/components/widgets/WaitlistForm";
 import { mennie } from "@/content/company";
 import { thesis } from "@/content/thesis";
-import { CtaBand, Faq, Figure, Note, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { Flow } from "@/components/pv/Flow";
-import "./mennie.css";
+import { CtaBand, Faq, Figure, Note, PageHero, Section, SectionHead } from "@/components/site/kit";
+import { Flow } from "@/components/site/Flow";
 
 export const metadata: Metadata = pageMeta({
   title: "MENNIE — voice-first patient assistant",
@@ -23,7 +22,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const A = "var(--acc-men-ink)";
-const MEN = "var(--acc-men)";
+const MEN = "var(--sky)";
 const [intake, matching, reminders, summaries] = mennie.features;
 const [kiosk, phone, clinicianCard] = mennie.surfaces;
 
@@ -42,10 +41,10 @@ export default function MenniePage() {
         lede={mennie.summary}
         actions={
           <>
-            <a className="btn-p" href="#waitlist">
+            <a className="btn btn--solid" href="#waitlist">
               Join the waitlist <span aria-hidden="true">→</span>
             </a>
-            <Link className="btn-g" href="/start-a-project">
+            <Link className="btn btn--glass" href="/start-a-project">
               Talk to the team
             </Link>
           </>
@@ -161,8 +160,8 @@ export default function MenniePage() {
 
       {/* ---------------------------------------------------------- waitlist */}
       <Section accent="men" id="waitlist">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="04"
               eyebrow="Private beta"
@@ -197,8 +196,8 @@ export default function MenniePage() {
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section accent="men">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="06"
               eyebrow="Questions"

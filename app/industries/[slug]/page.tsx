@@ -7,10 +7,10 @@ import { PageJsonLd } from "@/components/seo/JsonLd";
 import { howWeWork } from "@/content/company";
 import { getSector, sectors } from "@/content/sectors";
 import type { CSSProperties } from "react";
-import { CtaBand, Faq, Figure, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { BentoTile, bentoItems } from "@/components/pv/IndustriesBento";
-import { SectorMotif } from "@/components/pv/SectorMotif";
-import { Flow } from "@/components/pv/Flow";
+import { CtaBand, Faq, Figure, PageHero, Section, SectionHead } from "@/components/site/kit";
+import { BentoTile, bentoItems } from "@/components/site/Bento";
+import { SectorMotif } from "@/components/widgets/SectorMotif";
+import { Flow } from "@/components/site/Flow";
 
 export const dynamicParams = false;
 
@@ -44,7 +44,7 @@ export default async function SectorPage({
   if (!s) notFound();
   const path = `/industries/${s.slug}`;
   const me = bentoItems.find((b) => b.id === s.slug);
-  const colour = me?.colour ?? "var(--gold)";
+  const colour = me?.colour ?? "var(--teal)";
   // Nearest neighbours in the bento order, then Government to close the row.
   const pool = bentoItems.filter((b) => !b.flagship && b.id !== s.slug);
   const at = Math.max(0, bentoItems.filter((b) => !b.flagship).findIndex((b) => b.id === s.slug));
@@ -64,17 +64,17 @@ export default async function SectorPage({
         lede={s.lede}
         actions={
           <>
-            <Link className="btn-p" href="/start-a-project">
+            <Link className="btn btn--solid" href="/start-a-project">
               Start a project <span aria-hidden="true">→</span>
             </Link>
-            <Link className="btn-g" href="/industries">
+            <Link className="btn btn--glass" href="/industries">
               All industries
             </Link>
           </>
         }
         meta={s.lines.map((l) => l.label)}
         visual={
-          <div className="sec-hero-art pv-glass" style={{ "--c": colour } as CSSProperties}>
+          <div className="sec-hero-art glass" style={{ "--c": colour } as CSSProperties}>
             <SectorMotif icon={s.icon} id={`hero-${s.slug}`} />
           </div>
         }
@@ -93,7 +93,7 @@ export default async function SectorPage({
         />
         <ol className="sec-svc">
           {s.services.map((x, i) => (
-            <li key={x.title} className="pv-rise">
+            <li key={x.title} className="rise">
               <span className="sec-svc-n" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -106,8 +106,8 @@ export default async function SectorPage({
 
       {/* ------------------------------------------------------- use cases */}
       <Section tone="raised">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="02"
               eyebrow="Use cases"
@@ -115,23 +115,23 @@ export default async function SectorPage({
             />
           </div>
           <div>
-            <ul className="pv-list2">
+            <ul className="list2">
               {s.useCases.map((u) => (
                 <li key={u}>{u}</li>
               ))}
             </ul>
-            <p className="pv-eyebrow" style={{ marginTop: 40 }}>
+            <p className="eyebrow" style={{ marginTop: 40 }}>
               Built with
             </p>
-            <div className="pv-chips-row" style={{ marginTop: 14 }}>
+            <div className="chips" style={{ marginTop: 14 }}>
               {s.systems.map((x) => (
-                <span key={x} className="pv-chip">
+                <span key={x} className="chip">
                   {x}
                 </span>
               ))}
             </div>
             {s.proof?.length ? (
-              <ul className="pv-list2" style={{ marginTop: 32 }}>
+              <ul className="list2" style={{ marginTop: 32 }}>
                 {s.proof.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
@@ -166,12 +166,12 @@ export default async function SectorPage({
             }))}
           />
         </Figure>
-        <p className="pv-body" style={{ marginTop: 32 }}>
+        <p className="body" style={{ marginTop: 32 }}>
           Draws on:{" "}
           {s.lines.map((l, i) => (
             <span key={l.href}>
               {i ? " · " : ""}
-              <Link className="pv-link" href={l.href}>
+              <Link className="arrow-link" href={l.href}>
                 {l.label}
               </Link>
             </span>
@@ -181,8 +181,8 @@ export default async function SectorPage({
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section tone="raised">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="04"
               eyebrow="Questions"

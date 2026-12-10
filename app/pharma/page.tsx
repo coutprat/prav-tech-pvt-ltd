@@ -3,10 +3,10 @@ import { brief } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
 import { weDo } from "@/content/wedo";
 import Link from "next/link";
-import { CapWall, Statement, wallFromWeDo } from "@/components/pv/kit3";
-import { PharmaVisual } from "@/components/pv/LineVisuals";
+import { CapWall, Statement, wallFromWeDo } from "@/components/site/kit";
+import { PharmaVisual } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { FilmSection, type Chapter } from "@/components/sections/FilmSection";
+import { FilmSection, type Chapter } from "@/components/site/Film";
 import { signatureVideo } from "@/content/media";
 import {
   pharmaDisclaimer,
@@ -14,9 +14,8 @@ import {
   pharmaStandards,
   regulatedMarkets,
 } from "@/content/company";
-import { CtaBand, Faq, Figure, LogoRow, Note, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { Flow } from "@/components/pv/Flow";
-import "./pharma.css";
+import { CtaBand, Faq, Figure, LogoRow, Note, PageHero, Section, SectionHead } from "@/components/site/kit";
+import { Flow } from "@/components/site/Flow";
 
 /**
  * The signature, as film rather than as a document-workspace mockup.
@@ -102,10 +101,10 @@ export default function PharmaPage() {
         lede="FDA 483 responses, CAPA reasoning, data-integrity review and inspection readiness — drafted by AI, cited to the record, and signed by a qualified person."
         actions={
           <>
-            <Link className="btn-p" href="/start-a-project">
+            <Link className="btn btn--solid" href="/start-a-project">
               Start with one observation <span aria-hidden="true">→</span>
             </Link>
-            <a className="btn-g" href="#modules">
+            <a className="btn btn--glass" href="#modules">
               The eight modules
             </a>
           </>
@@ -117,7 +116,7 @@ export default function PharmaPage() {
         id="ph-film"
         video={signatureVideo.pharma}
         chapters={PH_CHAPTERS}
-        accent="var(--acc-pha)"
+        accent="var(--emerald)"
         label="An inspection observation becoming a response, with every paragraph linked to the record it rests on"
         caption="Illustrative. The observation is fictional and names no real inspection, company or product."
       />
@@ -187,15 +186,15 @@ export default function PharmaPage() {
             ]}
           />
         </Figure>
-        <div className="pv-offset">
+        <div className="offset">
           <div>
-            <p className="pv-body">
+            <p className="body">
               The same five stages sit under every module, from a 483 response
               to an OOS investigation. What changes is what is read; what does
               not change is that a person signs before it counts.
             </p>
             <p className="pha-k">Designed around</p>
-            <ul className="pv-chips">
+            <ul className="chips">
               {pharmaStandards.map((s) => (
                 <li key={s}>{s}</li>
               ))}
@@ -217,7 +216,7 @@ export default function PharmaPage() {
           }
           lede="Praverse builds the AI. Nexgen Pharma Solutions brings inspection-floor practice — QMS, QA and QC, DMF filings in eCTD format, audit readiness, and inspection support across USFDA, EU-GMP, WHO-GMP, EDQM, ANVISA and MFDS (Korea). It is led by Ashwani Shrivastav, who also advises Praverse on quality systems."
         />
-        <div className="pv-statement-foot">
+        <div className="cols">
           <div>
             <h3>Drafted by people who know the finding</h3>
             <p>Not a general-purpose model guessing at what an investigator wanted to see.</p>
@@ -270,7 +269,7 @@ export default function PharmaPage() {
             title: m.title,
             kicker: `Module ${nn(i)}`,
             tag: m.entry ? "Usual entry point" : undefined,
-            colour: "var(--acc-pha)",
+            colour: "var(--emerald)",
           }))}
         />
       </Section>
@@ -337,7 +336,7 @@ export default function PharmaPage() {
             {regulatedMarkets.rows.map((r) => (
               <li key={r.feature}>
                 <h3>{r.feature}</h3>
-                <ul className="pv-chips">
+                <ul className="chips">
                   {regulatedMarkets.frameworks
                     .filter((_, i) => r.support[i])
                     .map((f) => (
@@ -362,13 +361,13 @@ export default function PharmaPage() {
           }
           lede="Specific systems our engineers have built or are building now. Client work is described without names; the tag shows where each one stands today."
         />
-        <CapWall items={wallFromWeDo(weDo.pha, "var(--acc-pha)")} />
+        <CapWall items={wallFromWeDo(weDo.pha, "var(--emerald)")} />
       </Section>
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section accent="pha">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="06"
               eyebrow="Questions"

@@ -4,10 +4,9 @@ import { brief } from "@/lib/answers";
 import type { ReactNode } from "react";
 import { pageMeta } from "@/lib/seo";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { Verify } from "@/components/ui/Verify";
-import { PageHero, Section } from "@/components/pv/kit";
+import { Verify } from "@/components/widgets/Verify";
+import { PageHero, Section } from "@/components/site/kit";
 import { company } from "@/content/company";
-import "./legal.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy",
