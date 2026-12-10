@@ -1,40 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import "./globals.css";
-import "./premium.css";
-import "./premium-kit.css";
-import "./v3.css";
-import "./v3-pages.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { ScrollMotion } from "@/components/layout/ScrollMotion";
-import { Pointer } from "@/components/layout/Pointer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { Sora, Manrope, JetBrains_Mono } from "next/font/google";
+import "./site.css";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { Aurora } from "@/components/fx/Aurora";
+import { whatsappHref } from "@/content/site";
 import { company } from "@/content/company";
 import { OrganizationJsonLd, SiteJsonLd } from "@/components/seo/JsonLd";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-  display: "swap"
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["italic", "normal"],
-  variable: "--font-instrument",
-  display: "swap"
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap"
-});
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const jbmono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jbmono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
@@ -94,7 +72,7 @@ export default function RootLayout({
     // around hydration; that difference is intended, not a mismatch.
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable}`}
+      className={`${sora.variable} ${manrope.variable} ${jbmono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -105,13 +83,15 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Navbar />
+        <Aurora />
+        <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <WhatsAppButton />
-        <SmoothScroll />
-        <ScrollMotion />
-        <Pointer />
+        <a className="wa glass glass--thick" href={whatsappHref} rel="noopener" aria-label="Chat on WhatsApp">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.800-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.100.6a2.700 2.700 0 0 0 1.800-1.200 2.200 2.200 0 0 0 .1-1.200c0-.1-.2-.2-.5-.3Z" />
+          </svg>
+        </a>
         {/*
           Cookieless Core Web Vitals from real visitors. Sets no cookies and
           builds no cross-site profile, so it needs no consent banner — the
