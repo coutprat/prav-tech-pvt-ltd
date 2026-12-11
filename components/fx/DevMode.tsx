@@ -17,6 +17,8 @@ import { createPortal } from "react-dom";
  */
 
 const KEY = "pv-dev";
+/** The quieter extras (code-comment labels, FPS and component bar) are held until the founder has seen the intro. */
+const EXTRAS = false;
 const EVT = "pv-dev-change";
 
 type Beat = {
@@ -342,7 +344,7 @@ export function DevModeSwitch() {
   const btn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.dev = on ? "on" : "off";
+    document.documentElement.dataset.dev = EXTRAS && on ? "on" : "off";
   }, [on]);
 
   const close = useCallback(() => {
@@ -373,7 +375,7 @@ export function DevModeSwitch() {
         </span>
       </button>
       {playing ? <Film onClose={close} sound={sound} setSound={setSound} /> : null}
-      {on && !playing ? createPortal(<DevHud onReplay={() => setPlaying(true)} />, document.body) : null}
+      {EXTRAS && on && !playing ? createPortal(<DevHud onReplay={() => setPlaying(true)} />, document.body) : null}
     </>
   );
 }
