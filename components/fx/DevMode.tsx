@@ -5,11 +5,10 @@ import { createPortal } from "react-dom";
 
 /**
  * Developer mode: a switch in the nav, in the place a theme switch usually
- * sits. Turning it on plays a short keynote-style film of Praverse, written
- * entirely in code (the Web Animations API and CSS 3D, no keyframe tool),
- * with the timeline that drives it shown beside it. While it stays on, the
- * site keeps a few quiet extras: section labels as code comments, a live FPS
- * readout and the name of the component under the pointer.
+ * sits. Turning it on takes a camera through the whole live site in one
+ * take: the real page tilts back into a sheet in space, glides through each
+ * section, and settles flat on the top of the page. All of it is CSS 3D on
+ * the actual DOM, driven by one eased timeline.
  *
  * Sound is off by default. The tones are synthesised with Web Audio, so
  * there are no audio files; real sound design (ElevenLabs sound effects,
@@ -20,38 +19,6 @@ const KEY = "pv-dev";
 /** The quieter extras (code-comment labels, FPS and component bar) are held until the founder has seen the intro. */
 const EXTRAS = false;
 const EVT = "pv-dev-change";
-
-type Beat = {
-  /** What appears on screen. Several words appear one after another. */
-  say: string[];
-  /** Accent per word, from the site's line colours. */
-  ink?: string[];
-  /** Sheets of records fan past the camera during this beat. */
-  sheets?: boolean;
-  /** How long the beat holds, in ms. */
-  hold: number;
-};
-
-/** The timeline. The code panel prints this array as the film plays. */
-export const BEATS: Beat[] = [
-  { say: ["Praverse."], hold: 1200 },
-  { say: ["Four lines."], hold: 1100 },
-  { say: ["One engineering core."], hold: 1300 },
-  {
-    say: ["Enterprise AI", "Pharma", "MENNIE", "Photonics"],
-    ink: ["violet", "emerald", "sky", "amber"],
-    hold: 1500,
-  },
-  { say: ["Every record, cited."], sheets: true, hold: 1600 },
-  { say: ["Built in Vadodara."], hold: 1400 },
-];
-
-const EASE = "cubic-bezier(0.16, 1, 0.3, 1)"; // words settle: fast in, long glide
-const CAMERA = "cubic-bezier(0.33, 0, 0.2, 1)"; // the push-in: weighted, never linear
-const RISE = 1100; // a word rising out of the blur
-const STAGGER = 160; // between words of one beat
-const LEAVE = 360; // fade out with a drift towards the lens
-const DARK = 400; // breathing room between beats
 
 /* ---------------------------------------------------------- shared state */
 
@@ -107,163 +74,159 @@ function tone(i: number) {
   }
 }
 
-/* ------------------------------------------------------------------ film */
+/* ------------------------------------------------------------------ tour */
 
-/** Waits on animation frames, so time stands still while the tab is hidden. */
-const wait = (ms: number, stop: { v: boolean }) =>
-  new Promise<void>((res) => {
-    let left = ms;
-    let last = performance.now();
-    const tick = (now: number) => {
-      left -= Math.min(now - last, 50);
-      last = now;
-      if (stop.v || left <= 0) res();
-      else requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+/**
+ * One camera move through the live page. The real <main> is tilted and
+ * scaled as a sheet in space (CSS 3D on the actual DOM, no screenshots)
+ * while the window scrolls underneath, so the camera can travel the whole
+ * page and settle back flat on the top of the real site.
+ */
+type Cam = { y: number; s: number; rx: number; ry: number; rz: number };
+type Key = Cam & { t: number; say?: string };
+
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Builds the shot list from the page itself: a pull-back, then each section. */
+function plan(main: HTMLElement, phone: boolean): Key[] {
+  const top = main.getBoundingClientRect().top + window.scrollY;
+  const h = main.scrollHeight;
+  const vh = window.innerHeight;
+  const all = [...main.querySelectorAll<HTMLElement>(":scope > section, :scope > * > section")];
+  // up to six stops, spread evenly from the hero to the last section
+  const n = Math.min(6, all.length);
+  const stops = Array.from({ length: n }, (_, i) => all[n < 2 ? 0 : Math.round((i * (all.length - 1)) / (n - 1))]);
+  const centre = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return r.top + window.scrollY + Math.min(r.height, vh) / 2;
+  };
+  const flat: Cam = { y: window.scrollY + vh / 2, s: 1, rx: 0, ry: 0, rz: 0 };
+  const wide = phone ? 0.26 : 0.17;
+  const keys: Key[] = [
+    { t: 0, ...flat },
+    { t: 2.2, y: top + h * 0.42, s: wide, rx: 38, ry: -16, rz: -5, say: "Praverse." },
+    { t: 3.1, y: top + h * 0.46, s: wide * 1.06, rx: 34, ry: -12, rz: -4, say: "Praverse." },
+  ];
+  let t = 3.1;
+  stops.forEach((el, i) => {
+    const side = i % 2 ? 1 : -1;
+    const y = centre(el);
+    t += 0.95; // the glide in
+    keys.push({ t, y, s: phone ? 0.86 : 0.8, rx: 9, ry: 7 * side, rz: 0.6 * side, say: i === stops.length - 1 ? "Built in Vadodara." : undefined });
+    t += 0.75; // the hold, drifting
+    keys.push({ t, y: y + 40, s: phone ? 0.89 : 0.84, rx: 7, ry: 5 * side, rz: 0.4 * side, say: i === stops.length - 1 ? "Built in Vadodara." : undefined });
   });
+  t += 1.6; // settle back flat on the top of the live page
+  keys.push({ t, y: vh / 2, s: 1, rx: 0, ry: 0, rz: 0 });
+  return keys;
+}
 
-const lowEndDevice = () =>
-  window.matchMedia("(max-width: 767px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
+function sample(keys: Key[], time: number): Key {
+  let i = 0;
+  while (i < keys.length - 2 && time > keys[i + 1].t) i++;
+  const a = keys[i];
+  const b = keys[i + 1];
+  const p = ease(Math.min(1, Math.max(0, (time - a.t) / (b.t - a.t))));
+  return {
+    t: time,
+    y: lerp(a.y, b.y, p),
+    s: lerp(a.s, b.s, p),
+    rx: lerp(a.rx, b.rx, p),
+    ry: lerp(a.ry, b.ry, p),
+    rz: lerp(a.rz, b.rz, p),
+    say: p < 0.5 ? a.say : b.say,
+  };
+}
 
-function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolean; setSound: (v: boolean) => void }) {
+function Tour({ onClose, sound, setSound }: { onClose: () => void; sound: boolean; setSound: (v: boolean) => void }) {
   const still = useStill();
-  const stage = useRef<HTMLDivElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
   const soundRef = useRef(sound);
-  const [beat, setBeat] = useState(0);
+  const [say, setSay] = useState<string | undefined>();
 
   useEffect(() => {
     soundRef.current = sound;
   }, [sound]);
 
   useEffect(() => {
+    if (still) {
+      onClose(); // reduced motion: no tour, the switch just turns on
+      return;
+    }
+    const main = document.getElementById("main");
+    if (!main) return onClose();
     skipRef.current?.focus();
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
+
+    const root = document.documentElement;
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const keys = plan(main, phone);
+    const end = keys[keys.length - 1].t;
+    root.classList.add("dv-touring");
+
+    // The camera owns the scroll while it flies.
+    const block = (e: Event) => e.preventDefault();
+    const keysBlock = (e: KeyboardEvent) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key) && !(e.target as HTMLElement)?.closest?.(".dv-ui")) e.preventDefault();
     };
-  }, []);
+    window.addEventListener("wheel", block, { passive: false });
+    window.addEventListener("touchmove", block, { passive: false });
+    window.addEventListener("keydown", keysBlock);
 
-  // Load the three.js sheets shot while the first beats play. If WebGL is
-  // missing or fails, the CSS sheets stand in.
-  const gl = useRef<HTMLCanvasElement>(null);
-  const sheets = useRef<import("./devSheets").Sheets | null>(null);
-  const buildSheets = useRef<(() => import("./devSheets").Sheets | null) | null>(null);
-  useEffect(() => {
-    if (still) return;
-    let gone = false;
-    // fetch the module now; build the scene later, in the first dark gap
-    import("./devSheets")
-      .then((m) => {
-        if (!gone) buildSheets.current = () => (gl.current ? m.createSheets(gl.current, lowEndDevice()) : null);
-      })
-      .catch(() => {});
-    return () => {
-      gone = true;
-      sheets.current?.dispose();
-      sheets.current = null;
-    };
-  }, [still]);
+    let raf = 0;
+    let time = 0;
+    let last = performance.now();
+    let lastSay: string | undefined;
+    let stop = -1;
+    // measured once, before anything is transformed
+    const top0 = main.getBoundingClientRect().top + window.scrollY;
+    const mainTop = () => top0;
 
-  // Freeze every running animation while the tab is hidden.
-  useEffect(() => {
-    const vis = () =>
-      stage.current
-        ?.getAnimations({ subtree: true })
-        .forEach((a) => (document.hidden ? a.pause() : a.play()));
-    document.addEventListener("visibilitychange", vis);
-    return () => document.removeEventListener("visibilitychange", vis);
-  }, []);
-
-  // Play the timeline. Each beat: the camera pushes in slowly while the words
-  // rise out of a blur, hold, then drift past the lens; a breath of dark follows.
-  useEffect(() => {
-    if (still) return;
-    const stop = { v: false };
-    (async () => {
-      for (let i = 0; i < BEATS.length && !stop.v; i++) {
-        setBeat(i);
-        if (soundRef.current) tone(i);
-        const b = BEATS[i];
-        const words = [...(stage.current?.querySelectorAll<HTMLElement>(`[data-beat="${i}"] .dv-word`) ?? [])];
-        const span = b.hold + (words.length - 1) * STAGGER + LEAVE;
-        stage.current
-          ?.querySelector<HTMLElement>(`[data-beat="${i}"]`)
-          ?.animate([{ transform: "scale(1)" }, { transform: "scale(1.08)" }], {
-            duration: span,
-            easing: CAMERA,
-            fill: "both",
-          });
-        words.forEach((w, j) =>
-          w.animate(
-            [
-              { opacity: 0, transform: "translateY(30px)", filter: "blur(16px)" },
-              { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
-            ],
-            { duration: RISE, delay: j * STAGGER, easing: EASE, fill: "both" },
-          ),
-        );
-        if (b.sheets) {
-          const shot = sheets.current;
-          if (shot && gl.current) {
-            gl.current.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], {
-              duration: span + DARK,
-              easing: "ease-in-out",
-              fill: "both",
-            });
-            void shot.play(span + DARK);
-          } else {
-            stage.current?.querySelectorAll<HTMLElement>(".dv-sheet").forEach((sh, j) =>
-              sh.animate(
-                [
-                  { opacity: 0, transform: `translate3d(${(j - 3) * 46}px, 40px, -1400px) rotateX(58deg) rotateZ(${(j - 3) * 7}deg)` },
-                  { opacity: 0.9, offset: 0.35 },
-                  { opacity: 0, transform: `translate3d(${(j - 3) * 120}px, -60px, 700px) rotateX(18deg) rotateZ(${(j - 3) * 12}deg)` },
-                ],
-                { duration: span, delay: j * 110, easing: CAMERA, fill: "both" },
-              ),
-            );
-          }
-        }
-        await wait(b.hold + (words.length - 1) * STAGGER, stop);
-        if (stop.v) break;
-        await Promise.all(
-          words.map(
-            (w) =>
-              w.animate(
-                [
-                  { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0px)" },
-                  { opacity: 0, transform: "translateY(0) scale(1.06)", filter: "blur(12px)" },
-                ],
-                { duration: LEAVE, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "both" },
-              ).finished,
-          ),
-        ).catch(() => {});
-        // The screen is dark here, so compiling the WebGL scene can't be seen.
-        if (!sheets.current && buildSheets.current) {
-          try {
-            sheets.current = buildSheets.current();
-          } catch {
-            buildSheets.current = null; // no WebGL: the CSS sheets stand in
-          }
-        }
-        if (i < BEATS.length - 1) await wait(DARK, stop);
+    const frame = (now: number) => {
+      time += Math.min(now - last, 50) / 1000; // a hidden tab pauses the shot
+      last = now;
+      const c = sample(keys, Math.min(time, end));
+      const vh = window.innerHeight;
+      window.scrollTo({ top: Math.max(0, c.y - vh / 2), behavior: "instant" });
+      // put the focus point at the centre of the screen, then tilt about it
+      const fy = c.y - mainTop();
+      const dy = vh / 2 - (c.y - window.scrollY);
+      main.style.transformOrigin = `50% ${fy}px`;
+      main.style.transform = `translate3d(0, ${dy}px, 0) perspective(${1000 / c.s}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg) rotateZ(${c.rz}deg) scale(${c.s})`;
+      if (c.say !== lastSay) {
+        lastSay = c.say;
+        setSay(c.say);
       }
-      if (!stop.v) onClose();
-    })();
+      const k = keys.findIndex((x) => x.t > time) ;
+      if (k !== stop) {
+        stop = k;
+        if (soundRef.current && k > 0 && k % 2 === 1) tone(k);
+      }
+      if (time < end) raf = requestAnimationFrame(frame);
+      else onClose();
+    };
+    raf = requestAnimationFrame(frame);
+
     return () => {
-      stop.v = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", keysBlock);
+      // nothing stays transformed: the real page, flat, at the top
+      main.style.transform = "";
+      main.style.transformOrigin = "";
+      root.classList.remove("dv-touring");
+      window.scrollTo({ top: 0, behavior: "instant" });
     };
   }, [still, onClose]);
 
+  if (still) return null;
   return createPortal(
     <div
-      className="dv"
+      className="dv-ui"
       role="dialog"
       aria-modal="true"
-      aria-label="Developer mode introduction"
+      aria-label="Developer mode tour of the site"
       onKeyDown={(e) => {
         if (e.key === "Escape") onClose();
         if (e.key === "Tab") {
@@ -275,62 +238,16 @@ function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolea
         }
       }}
     >
-      <div className="dv__stage" ref={stage}>
-        {still ? (
-          <div className="dv__static">
-            {BEATS.map((b, i) => (
-              <p key={i}>
-                {b.say.map((w, j) => (
-                  <span key={j} className="dv-word" data-ink={b.ink?.[j]}>
-                    {w}{" "}
-                  </span>
-                ))}
-              </p>
-            ))}
-          </div>
-        ) : (
-          <>
-            <canvas ref={gl} className="dv__gl" aria-hidden="true" />
-            <div className="dv__sheets" aria-hidden="true">
-              {Array.from({ length: 7 }, (_, j) => (
-                <i key={j} className="dv-sheet" />
-              ))}
-            </div>
-            {BEATS.map((b, i) => (
-              <p key={i} className="dv__beat" data-beat={i} hidden={i !== beat} aria-hidden="true">
-                {b.say.map((w, j) => (
-                  <span key={j} className="dv-word" data-ink={b.ink?.[j]}>
-                    {w}
-                  </span>
-                ))}
-              </p>
-            ))}
-            <p className="sr-only" aria-live="polite">
-              {BEATS[beat].say.join(", ")}
-            </p>
-          </>
-        )}
-      </div>
-
-      <aside className="dv__code mono" aria-label="Timeline source">
-        <p className="dv__code-h">components/fx/DevMode.tsx · BEATS</p>
-        <pre>
-          {BEATS.map((b, i) => (
-            <code key={i} data-on={!still && i === beat ? "" : undefined}>
-              {`{ say: ${JSON.stringify(b.say)}${b.ink ? `,\n  ink: ${JSON.stringify(b.ink)}` : ""}${b.sheets ? ", sheets: true" : ""}, hold: ${b.hold} },`}
-              {"\n"}
-            </code>
-          ))}
-        </pre>
-        <p className="dv__code-f">el.animate(rise, {"{"} duration: {RISE}, easing: &quot;{EASE}&quot; {"}"})</p>
-      </aside>
-
-      <div className="dv__bar">
-        <button type="button" className="btn btn--glass dv__btn" aria-pressed={sound} onClick={() => setSound(!sound)}>
+      <div className="dv-ui__veil" aria-hidden="true" />
+      <p className="dv-ui__say" aria-live="polite" key={say ?? "none"}>
+        {say}
+      </p>
+      <div className="dv-ui__bar">
+        <button type="button" className="btn btn--glass dv-ui__btn" aria-pressed={sound} onClick={() => setSound(!sound)}>
           {sound ? "Sound on" : "Sound off"}
         </button>
-        <button ref={skipRef} type="button" className="btn btn--solid dv__btn" onClick={onClose}>
-          {still ? "Continue" : "Skip intro"} <span aria-hidden="true">Esc</span>
+        <button ref={skipRef} type="button" className="btn btn--solid dv-ui__btn" onClick={onClose}>
+          Skip tour <span aria-hidden="true">Esc</span>
         </button>
       </div>
     </div>,
@@ -407,7 +324,7 @@ function DevHud({ onReplay }: { onReplay: () => void }) {
       <span>{fps} fps</span>
       {name ? <span className="devhud__name">&lt;{name} /&gt;</span> : null}
       <button type="button" onClick={onReplay}>
-        replay intro
+        replay tour
       </button>
     </div>
   );
@@ -452,7 +369,7 @@ export function DevModeSwitch() {
           &lt;/&gt;
         </span>
       </button>
-      {playing ? <Film onClose={close} sound={sound} setSound={setSound} /> : null}
+      {playing ? <Tour onClose={close} sound={sound} setSound={setSound} /> : null}
       {EXTRAS && on && !playing ? createPortal(<DevHud onReplay={() => setPlaying(true)} />, document.body) : null}
     </>
   );
