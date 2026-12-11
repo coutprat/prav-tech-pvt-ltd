@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/ui/Mark";
+import { DevModeSwitch } from "@/components/fx/DevMode";
 
 const LINKS = [
   { href: "/enterprise-ai", label: "Enterprise AI" },
@@ -26,6 +27,7 @@ export function Nav() {
             </Link>
           ))}
         </nav>
+        <DevModeSwitch />
         <Link href="/start-a-project" className="btn btn--solid nav__cta">
           Start a project
         </Link>
