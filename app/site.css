@@ -5,6 +5,7 @@
  */
 
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --bg: #04060c;
   --ink: #f3f7fc;
   --ink-2: #c0cbdb;
@@ -37,6 +38,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html {
+  /* Rings, scanners and cards swinging in may reach past the edge. Clipping on
+     body alone is passed up to the viewport and does not stop sideways scroll. */
+  overflow-x: clip;
+}
 body {
   margin: 0;
   min-height: 100vh;
@@ -232,7 +238,7 @@ svg {
   --ry: 0deg;
   transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.5s var(--ease-out);
   will-change: transform;
 }
 .tilt[data-live="true"] {
@@ -295,10 +301,7 @@ svg {
   line-height: 1.15;
 }
 .grad {
-  background: linear-gradient(100deg, #ffffff 0%, var(--teal) 45%, var(--blue) 75%, var(--violet) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--teal);
 }
 .lede {
   font-size: clamp(18px, 1.5vw, 21px);
@@ -337,12 +340,23 @@ svg {
   font: 700 16px/1 var(--font-body);
   cursor: pointer;
   transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.25s var(--ease-out),
     box-shadow 0.25s ease,
     background 0.25s ease;
 }
-.btn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .person:hover .person__photo img {
+    transform: scale(1.05);
+  }
+}
+.btn:active {
+  scale: 0.97;
 }
 .btn--solid {
   color: #04121a;
@@ -371,9 +385,7 @@ svg {
 .btn .arrow {
   transition: transform 0.25s ease;
 }
-.btn:hover .arrow {
-  transform: translateX(4px);
-}
+
 
 .row {
   display: flex;
@@ -504,7 +516,7 @@ svg {
 .w {
   display: inline-block;
   white-space: pre;
-  animation: word-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: word-in 1s var(--ease-out) both;
   animation-delay: calc(var(--w) * 110ms + 120ms);
 }
 .w.grad {
@@ -523,7 +535,7 @@ svg {
   }
 }
 .hero__copy > :not(h1) {
-  animation: word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: word-in 0.9s var(--ease-out) both;
 }
 .hero__copy > :nth-child(1) {
   animation-delay: 0ms;
@@ -541,7 +553,7 @@ svg {
 /* The stack assembles from above, bottom pane first; then each pane answers the light. */
 .pane {
   animation:
-    pane-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    pane-in 1.1s var(--ease-out) both,
     pane-flash 4.8s linear infinite;
   animation-delay:
     calc(var(--i) * 170ms + 250ms),
@@ -692,8 +704,9 @@ svg {
 }
 .btn {
   transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.25s var(--ease-out),
+    translate 0.35s var(--ease-out),
+    scale 0.16s var(--ease-out),
     box-shadow 0.25s ease,
     background 0.25s ease;
 }
@@ -745,17 +758,6 @@ svg {
   background-size: 260% 100%;
   background-position: calc(var(--mx, 50%) * 1) 0;
   background-repeat: no-repeat;
-}
-
-/* The gradient word in a headline keeps moving. */
-.grad {
-  background-size: 220% 100%;
-  animation: grad-run 7s ease-in-out infinite alternate;
-}
-@keyframes grad-run {
-  to {
-    background-position: 100% 0;
-  }
 }
 
 /* A lit grid floor that runs to the horizon under the hero. */
@@ -855,7 +857,7 @@ svg {
   z-index: 40;
   pointer-events: none;
   font-family: var(--font-jbmono), ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: rgba(200, 235, 255, 0.55);
 }
@@ -1090,7 +1092,7 @@ svg {
   justify-content: space-between;
   transform: translateZ(var(--z));
   transition:
-    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.6s var(--ease-out),
     background 0.3s;
   -webkit-backdrop-filter: blur(10px) saturate(160%);
   backdrop-filter: blur(10px) saturate(160%);
@@ -1210,7 +1212,7 @@ svg {
   opacity: 0.75;
   transition:
     opacity 0.4s,
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.8s var(--ease-out);
   pointer-events: none;
 }
 .line:hover .line__glow {
@@ -1311,7 +1313,7 @@ svg {
   transform: translateY(14px) scale(0.96);
   transition:
     opacity 0.5s,
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.5s var(--ease-out);
 }
 .hud[data-on="true"] {
   opacity: 1;
@@ -1500,9 +1502,9 @@ svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.9s var(--ease-out);
 }
-.person:hover .person__photo img {
+.person:focus-within .person__photo img {
   transform: scale(1.05);
 }
 .person__text {
@@ -1592,6 +1594,10 @@ svg {
 .footer li a:hover {
   color: var(--teal);
 }
+.footer__legal a {
+  display: inline-block;
+  padding: 12px 2px;
+}
 .footer__legal {
   display: flex;
   flex-wrap: wrap;
@@ -1654,7 +1660,7 @@ svg {
   --r-lg: 24px;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-serif: var(--font-sora), system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: var(--ease-out);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-1: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
   --shadow-3: 0 40px 90px -30px rgba(0, 0, 0, 0.75);
@@ -1672,7 +1678,7 @@ svg {
 }
 
 .page-enter {
-  animation: page-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: page-in 0.7s var(--ease-out) both;
 }
 @keyframes page-in {
   from {
@@ -1722,10 +1728,7 @@ a:hover > .arr,
 .h-md em,
 .say__t em {
   font-style: normal;
-  background: linear-gradient(100deg, var(--acc, var(--teal)), #fff 55%, var(--blue));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--acc, var(--teal));
 }
 .arrow-link,
 .note a,
@@ -1828,7 +1831,7 @@ a:hover > .arr,
   margin-top: 34px;
 }
 .phero__copy > * {
-  animation: word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: word-in 0.9s var(--ease-out) both;
 }
 .phero__copy > :nth-child(2) {
   animation-delay: 140ms;
@@ -1869,7 +1872,7 @@ a:hover > .arr,
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 0 70px -12px color-mix(in srgb, var(--acc) 50%, transparent);
-  animation: sheet-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: sheet-in 1.2s var(--ease-out) both;
 }
 .holoviz__sheet[data-d="1"] {
   transform: translateZ(-90px);
@@ -1888,7 +1891,7 @@ a:hover > .arr,
   }
 }
 .holoviz__k {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   color: var(--acc);
 }
@@ -1952,7 +1955,7 @@ a:hover > .arr,
   margin-left: auto;
   color: var(--acc, var(--teal));
   letter-spacing: 0.2em;
-  font-size: 10px;
+  font-size: 11px;
 }
 .fig__live::before {
   content: "";
@@ -2045,7 +2048,7 @@ a:hover > .arr,
   }
 }
 .flow__k {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--acc, var(--teal));
@@ -2065,7 +2068,7 @@ a:hover > .arr,
 .flow__gate {
   position: relative;
   height: 26px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -2115,7 +2118,7 @@ a:hover > .arr,
   border-top: 1px dashed var(--line);
 }
 .ledger__h {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2199,7 +2202,7 @@ a.card {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--acc, var(--teal));
@@ -2227,7 +2230,7 @@ a.card {
   padding: 22px;
 }
 .nums dt {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -2242,10 +2245,7 @@ a.card {
   font-size: clamp(30px, 3.6vw, 52px);
   letter-spacing: -0.03em;
   line-height: 1;
-  background: linear-gradient(120deg, #fff, var(--acc, var(--teal)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ink);
 }
 .num__n {
   display: block;
@@ -2389,7 +2389,7 @@ a.card {
   margin-top: 14px;
 }
 .film__note {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--ink-3);
 }
@@ -2420,7 +2420,7 @@ a.card {
   padding: 24px;
   color: inherit;
   text-decoration: none;
-  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: translate 0.35s var(--ease-out);
 }
 .bt:hover {
   translate: 0 -6px;
@@ -2440,7 +2440,7 @@ a.card {
   align-items: center;
 }
 .bt-k {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--acc, var(--teal));
@@ -2630,7 +2630,7 @@ a.card {
   top: 50%;
   translate: -50% -50%;
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: #fff;
   opacity: 0;
@@ -2748,17 +2748,20 @@ a.card {
   text-decoration: none;
   cursor: pointer;
   opacity: 0;
-  scale: 0.4;
+  scale: 0.85;
   pointer-events: none;
   transition:
-    opacity 0.25s,
-    scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+    opacity 0.15s ease,
+    scale 0.15s var(--ease-out);
 }
 .bloom[data-open] .bloom__items a,
 .bloom[data-open] .bloom__items button {
   opacity: 1;
   scale: 1;
   pointer-events: auto;
+  transition:
+    opacity 0.22s ease,
+    scale 0.25s var(--ease-out);
 }
 .bloom:has(.liq[data-live]) .bloom__items a,
 .bloom:has(.liq[data-live]) .bloom__items button {

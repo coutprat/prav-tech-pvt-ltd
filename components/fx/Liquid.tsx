@@ -63,7 +63,7 @@ function useLiquidLoop(frame: (ctx: CanvasRenderingContext2D, dt: number, t: num
 
 /** Copies text; a "Copied" drop pulls out of the pill and falls back in. */
 export function LiquidCopy({ text, label }: { text: string; label?: string }) {
-  const st = useRef({ off: new Spring(0, 150, 13), r: new Spring(0, 220, 18) });
+  const st = useRef({ off: new Spring(0, 150, 18), r: new Spring(0, 220, 22) });
   const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
   const timer = useRef(0);
 
@@ -136,7 +136,7 @@ const HOLD = 0.9;
  */
 export function HoldToSend({ children, disabled }: { children: ReactNode; disabled?: boolean }) {
   const hintId = useId();
-  const st = useRef({ p: 0, holding: false, sent: false, swell: new Spring(0, 260, 16) });
+  const st = useRef({ p: 0, holding: false, sent: false, swell: new Spring(0, 260, 22) });
 
   const { api, canvas: cv, host: btn, live } = useLiquidLoop((ctx, dt, t) => {
     const s = st.current;
@@ -291,7 +291,7 @@ export function ShareBloom({ url, title }: { url: string; title: string }) {
   const menuId = useId();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const st = useRef({ d: [0, 1, 2].map(() => new Spring(0, 170, 14)), timers: [] as number[] });
+  const st = useRef({ d: [0, 1, 2].map(() => new Spring(0, 170, 20)), timers: [] as number[] });
 
   const ANGLES = [-0.9, 0, 0.9];
   const DIST = 74;

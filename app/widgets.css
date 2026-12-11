@@ -293,7 +293,7 @@
   bottom: 100%;
   left: 0;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   background: #e0a800;
   color: #241a00;
@@ -372,7 +372,7 @@
 }
 .cap-label small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-2);
   text-transform: uppercase;
   margin-top: 3px;
@@ -582,7 +582,7 @@
 .hubs-team {
   font-family: var(--font-mono);
   font-style: normal;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--acc-pho-ink);
@@ -664,7 +664,7 @@
 }
 .fp-tag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 500;
@@ -950,7 +950,7 @@
   color: var(--ink);
 }
 .eco-lockup-sub {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1294,7 +1294,7 @@
   .spec-table td::before {
     content: attr(data-label);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-2);
@@ -2089,7 +2089,7 @@
 }
 .pho-nic-box small {
   display: block;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-3);
 }
 .pho-nic-box[data-sw] {
@@ -2393,7 +2393,7 @@
     display: block;
     margin-bottom: 3px;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
