@@ -1,5 +1,6 @@
 "use client";
 
+import { HoldToSend } from "@/components/fx/Liquid";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site, whatsappLink } from "@/content/site";
 
@@ -264,9 +265,7 @@ export function EnquiryForm({
       </div>
 
       <div className="form-actions">
-        <button className="btn btn--solid" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : submitLabel}
-        </button>
+        <HoldToSend disabled={status === "sending"}>{status === "sending" ? "Sending…" : submitLabel}</HoldToSend>
 
         <p className="form-note" role="status" aria-live="polite">
           {status === "error" ? (

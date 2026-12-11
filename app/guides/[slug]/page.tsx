@@ -1,3 +1,5 @@
+import { ShareBloom } from "@/components/fx/Liquid";
+import { company } from "@/content/company";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,7 +36,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         title={g.h1}
         lede={g.answer}
         meta={[`Updated ${new Date(g.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, "Praverse Tech, Vadodara"]}
-      />
+      >
+        <ShareBloom url={`${company.url}${path}`} title={g.title} />
+      </PageHero>
       {g.sections.map((s, i) => (
         <Section key={s.heading} tone={i % 2 ? "raised" : undefined}>
           <SectionHead index={nn(i)} eyebrow={g.lead} title={s.heading} />

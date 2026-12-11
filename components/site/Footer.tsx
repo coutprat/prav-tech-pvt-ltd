@@ -1,3 +1,4 @@
+import { LiquidCopy } from "@/components/fx/Liquid";
 import Link from "next/link";
 import { Mark } from "@/components/ui/Mark";
 import { company } from "@/content/company";
@@ -51,6 +52,7 @@ export function Footer() {
           <a href={`mailto:${site.enquiryEmail}`} className="cta__mail">
             {site.enquiryEmail}
           </a>
+          <LiquidCopy text={site.enquiryEmail} label="Copy address" />
         </div>
         {COLS.map((c) => (
           <nav key={c.title} aria-label={c.title}>

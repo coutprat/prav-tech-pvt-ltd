@@ -1,3 +1,4 @@
+import { VoiceBlob } from "@/components/fx/Liquid";
 import type { Metadata } from "next";
 import { brief } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
@@ -51,7 +52,9 @@ export default function MenniePage() {
         }
         meta={["Voice-first intake", "Clinician decides", "Designed around DPDP 2023"]}
         visual={<MennieVisual />}
-      />
+      >
+        <VoiceBlob />
+      </PageHero>
       <MennieFilm />
 
       {/* ------------------------------------------------------ one visit */}

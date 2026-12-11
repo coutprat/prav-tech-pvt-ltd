@@ -2576,3 +2576,203 @@ a.card {
     grid-column: span 6;
   }
 }
+
+/* ------------------------------------------------- liquid controls (fx/Liquid) */
+
+.liq-wrap {
+  display: inline-flex;
+}
+.liq {
+  position: relative;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+.liq__c {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+.liq__t {
+  position: relative;
+}
+.liq[data-live] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.liq[data-live]::before,
+.liq[data-live]::after {
+  display: none;
+}
+.liq[data-live] .liq__c {
+  display: block;
+}
+.liq[data-live]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+
+/* Copy: the canvas runs on past the pill for the drop */
+.liq--copy .liq__c {
+  width: calc(100% + 48px + 80px);
+}
+.liq__drop {
+  position: absolute;
+  left: calc(100% + 40px);
+  top: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s 0.1s;
+}
+.liq[data-live][data-state="ok"] .liq__drop {
+  opacity: 1;
+}
+
+/* Hold to send */
+.liq--hold {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+.liq__held {
+  display: none;
+}
+.liq--hold[data-live]:not(:disabled) .liq__plain {
+  display: none;
+}
+.liq--hold[data-live]:not(:disabled) .liq__held {
+  display: inline;
+}
+
+/* MENNIE voice blob */
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+.liq--voice {
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.liq--voice .liq__c {
+  left: -48px;
+  top: -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+}
+.voice__cap {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.voice__note {
+  font-family: var(--font-manrope), sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  max-width: 30ch;
+}
+
+/* Share bloom */
+.bloom {
+  position: relative;
+  width: 200px;
+  height: 180px;
+  margin-top: 18px;
+}
+.liq--bloom {
+  position: absolute;
+  left: 8px;
+  top: 64px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+.liq--bloom .liq__c {
+  left: -32px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 248px;
+  height: 228px;
+}
+.bloom__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bloom__items li {
+  position: absolute;
+  left: calc(34px + cos(var(--a) * 1rad) * 74px);
+  top: calc(90px + sin(var(--a) * 1rad) * 74px);
+  translate: -50% -50%;
+}
+.bloom__items a,
+.bloom__items button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(14, 18, 28, 0.85);
+  color: #fff;
+  font: 600 11px var(--font-sora), sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+.bloom[data-open] .bloom__items a,
+.bloom[data-open] .bloom__items button {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+.bloom:has(.liq[data-live]) .bloom__items a,
+.bloom:has(.liq[data-live]) .bloom__items button {
+  border-color: transparent;
+  background: transparent;
+}
+.bloom__items a:focus-visible,
+.bloom__items button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloom__items a,
+  .bloom__items button {
+    transition: none;
+  }
+}
