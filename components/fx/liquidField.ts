@@ -154,10 +154,6 @@ export function paint(ctx: CanvasRenderingContext2D, shapes: Shape[], look: Look
 
 export type LiquidApi = { wake: () => void; stop: () => void };
 
-/** True when the visitor has asked for less motion; liquid controls then stay plain glass. */
-export const prefersStill = () =>
-  typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 /**
  * Runs `frame` on every animation frame while the canvas is visible and
  * `frame` returns true (something is still moving). Call `wake` after

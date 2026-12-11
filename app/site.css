@@ -2776,3 +2776,21 @@ a.card {
     transition: none;
   }
 }
+
+/* Liquid controls without the liquid (reduced motion, or before scripts) */
+.liq--hold:not([data-live]) {
+  touch-action: manipulation;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+.liq--voice:not([data-live])[aria-pressed="true"] {
+  border-color: var(--sky);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--sky) 30%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--sky) 35%, transparent);
+  color: var(--sky);
+}
+.liq:not([data-live]):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}

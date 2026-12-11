@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { paint, prefersStill, Spring, startLiquid, TINT, type LiquidApi, type Shape } from "@/components/fx/liquidField";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { paint, Spring, startLiquid, TINT, type LiquidApi, type Shape } from "@/components/fx/liquidField";
 
 /**
- * Smoked-glass liquid controls, all drawn by components/fx/liquid.ts.
+ * Smoked-glass liquid controls, all drawn by components/fx/liquidField.ts.
  *
  * Each is a real <button> (or link) first. The canvas sits behind it as
  * decoration and only takes over the look once the loop has started, which
@@ -15,18 +15,38 @@ import { paint, prefersStill, Spring, startLiquid, TINT, type LiquidApi, type Sh
 /** Canvas margin round a control, so drops can leave its edge. */
 const PAD = 24;
 
+const STILL = "(prefers-reduced-motion: reduce)";
+const subscribeStill = (cb: () => void) => {
+  const mq = window.matchMedia(STILL);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
+/**
+ * True when the visitor asks for reduced motion, and on the server, so the
+ * first paint is always the plain glass button. Follows the setting live.
+ */
+function useStill() {
+  return useSyncExternalStore(
+    subscribeStill,
+    () => window.matchMedia(STILL).matches,
+    () => true,
+  );
+}
+
 function useLiquidLoop(frame: (ctx: CanvasRenderingContext2D, dt: number, t: number) => boolean) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLButtonElement>(null);
   const api = useRef<LiquidApi | null>(null);
   const frameRef = useRef(frame);
+  const still = useStill();
   useEffect(() => {
     frameRef.current = frame;
   });
   useEffect(() => {
     const cv = canvas.current;
     const el = host.current;
-    if (!cv || !el || prefersStill()) return;
+    if (!cv || !el || still) return;
     const a = startLiquid(cv, (ctx, dt, t) => frameRef.current(ctx, dt, t));
     el.dataset.live = "true";
     api.current = a;
@@ -35,8 +55,8 @@ function useLiquidLoop(frame: (ctx: CanvasRenderingContext2D, dt: number, t: num
       delete el.dataset.live;
       api.current = null;
     };
-  }, []);
-  return { api, canvas, host };
+  }, [still]);
+  return { api, canvas, host, live: !still };
 }
 
 /* ------------------------------------------------------------- copy */
@@ -47,7 +67,7 @@ export function LiquidCopy({ text, label }: { text: string; label?: string }) {
   const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
   const timer = useRef(0);
 
-  const { api, canvas: cv, host: btn } = useLiquidLoop((ctx, dt) => {
+  const { api, canvas: cv, host: btn, live } = useLiquidLoop((ctx, dt) => {
     const s = st.current;
     s.off.step(dt);
     s.r.step(dt);
@@ -88,7 +108,10 @@ export function LiquidCopy({ text, label }: { text: string; label?: string }) {
     <span className="liq-wrap">
       <button ref={btn} type="button" className="btn btn--glass liq liq--copy" onClick={onClick} data-state={state}>
         <canvas ref={cv} className="liq__c" aria-hidden="true" />
-        <span className="liq__t">{label ?? `Copy ${text}`}</span>
+        <span className="liq__t">
+          {/* Without the liquid drop, the label itself says what happened. */}
+          {!live && state === "ok" ? "Copied ✓" : !live && state === "fail" ? "Copy blocked" : (label ?? `Copy ${text}`)}
+        </span>
         <span className="liq__drop mono" aria-hidden="true">
           Copied
         </span>
@@ -115,7 +138,7 @@ export function HoldToSend({ children, disabled }: { children: ReactNode; disabl
   const hintId = useId();
   const st = useRef({ p: 0, holding: false, sent: false, swell: new Spring(0, 260, 16) });
 
-  const { api, canvas: cv, host: btn } = useLiquidLoop((ctx, dt, t) => {
+  const { api, canvas: cv, host: btn, live } = useLiquidLoop((ctx, dt, t) => {
     const s = st.current;
     if (s.holding && !s.sent) s.p = Math.min(1, s.p + dt / HOLD);
     else s.p = Math.max(0, s.p - dt / 0.35);
@@ -139,7 +162,7 @@ export function HoldToSend({ children, disabled }: { children: ReactNode; disabl
   });
 
   const begin = () => {
-    if (disabled || !btn.current?.dataset.live) return;
+    if (disabled || !live) return;
     st.current.holding = true;
     st.current.sent = false;
     api.current?.wake();
@@ -155,10 +178,10 @@ export function HoldToSend({ children, disabled }: { children: ReactNode; disabl
       type="submit"
       className="btn btn--solid liq liq--hold"
       disabled={disabled}
-      aria-describedby={hintId}
+      aria-describedby={live ? hintId : undefined}
       onClick={(e) => {
         // With the liquid running, sending happens when the fill completes.
-        if (btn.current?.dataset.live) e.preventDefault();
+        if (live) e.preventDefault();
       }}
       onPointerDown={(e) => {
         if (e.button === 0) begin();
@@ -168,14 +191,16 @@ export function HoldToSend({ children, disabled }: { children: ReactNode; disabl
       onPointerCancel={end}
       onKeyDown={(e) => {
         if ((e.key === " " || e.key === "Enter") && !e.repeat) {
-          if (btn.current?.dataset.live) e.preventDefault();
+          if (live) e.preventDefault();
           begin();
         }
       }}
       onKeyUp={(e) => {
         if (e.key === " " || e.key === "Enter") end();
       }}
-      onContextMenu={(e) => e.preventDefault()}
+      onContextMenu={(e) => {
+        if (live) e.preventDefault();
+      }}
     >
       <canvas ref={cv} className="liq__c" aria-hidden="true" />
       <span className="liq__t">
@@ -184,9 +209,11 @@ export function HoldToSend({ children, disabled }: { children: ReactNode; disabl
           Hold to send
         </span>
       </span>
-      <span id={hintId} className="sr-only">
-        Press and hold for about one second to send.
-      </span>
+      {live ? (
+        <span id={hintId} className="sr-only">
+          Press and hold for about one second to send.
+        </span>
+      ) : null}
     </button>
   );
 }
