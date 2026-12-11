@@ -34,19 +34,24 @@ type Beat = {
 
 /** The timeline. The code panel prints this array as the film plays. */
 export const BEATS: Beat[] = [
-  { say: ["Praverse."], hold: 1300 },
+  { say: ["Praverse."], hold: 1200 },
   { say: ["Four lines."], hold: 1100 },
   { say: ["One engineering core."], hold: 1300 },
   {
     say: ["Enterprise AI", "Pharma", "MENNIE", "Photonics"],
     ink: ["violet", "emerald", "sky", "amber"],
-    hold: 2200,
+    hold: 1500,
   },
-  { say: ["Every record, cited."], sheets: true, hold: 2000 },
-  { say: ["Built in Vadodara."], hold: 1500 },
+  { say: ["Every record, cited."], sheets: true, hold: 1600 },
+  { say: ["Built in Vadodara."], hold: 1400 },
 ];
 
-const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+const EASE = "cubic-bezier(0.16, 1, 0.3, 1)"; // words settle: fast in, long glide
+const CAMERA = "cubic-bezier(0.33, 0, 0.2, 1)"; // the push-in: weighted, never linear
+const RISE = 1100; // a word rising out of the blur
+const STAGGER = 160; // between words of one beat
+const LEAVE = 360; // fade out with a drift towards the lens
+const DARK = 400; // breathing room between beats
 
 /* ---------------------------------------------------------- shared state */
 
@@ -104,12 +109,22 @@ function tone(i: number) {
 
 /* ------------------------------------------------------------------ film */
 
+/** Waits on animation frames, so time stands still while the tab is hidden. */
 const wait = (ms: number, stop: { v: boolean }) =>
   new Promise<void>((res) => {
-    const id = window.setTimeout(res, ms);
-    const tick = () => (stop.v ? (window.clearTimeout(id), res()) : requestAnimationFrame(tick));
+    let left = ms;
+    let last = performance.now();
+    const tick = (now: number) => {
+      left -= Math.min(now - last, 50);
+      last = now;
+      if (stop.v || left <= 0) res();
+      else requestAnimationFrame(tick);
+    };
     requestAnimationFrame(tick);
   });
+
+const lowEndDevice = () =>
+  window.matchMedia("(max-width: 767px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
 
 function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolean; setSound: (v: boolean) => void }) {
   const still = useStill();
@@ -131,7 +146,39 @@ function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolea
     };
   }, []);
 
-  // Play the timeline. Each beat: words rise out of a blur, hold, and leave.
+  // Load the three.js sheets shot while the first beats play. If WebGL is
+  // missing or fails, the CSS sheets stand in.
+  const gl = useRef<HTMLCanvasElement>(null);
+  const sheets = useRef<import("./devSheets").Sheets | null>(null);
+  const buildSheets = useRef<(() => import("./devSheets").Sheets | null) | null>(null);
+  useEffect(() => {
+    if (still) return;
+    let gone = false;
+    // fetch the module now; build the scene later, in the first dark gap
+    import("./devSheets")
+      .then((m) => {
+        if (!gone) buildSheets.current = () => (gl.current ? m.createSheets(gl.current, lowEndDevice()) : null);
+      })
+      .catch(() => {});
+    return () => {
+      gone = true;
+      sheets.current?.dispose();
+      sheets.current = null;
+    };
+  }, [still]);
+
+  // Freeze every running animation while the tab is hidden.
+  useEffect(() => {
+    const vis = () =>
+      stage.current
+        ?.getAnimations({ subtree: true })
+        .forEach((a) => (document.hidden ? a.pause() : a.play()));
+    document.addEventListener("visibilitychange", vis);
+    return () => document.removeEventListener("visibilitychange", vis);
+  }, []);
+
+  // Play the timeline. Each beat: the camera pushes in slowly while the words
+  // rise out of a blur, hold, then drift past the lens; a breath of dark follows.
   useEffect(() => {
     if (still) return;
     const stop = { v: false };
@@ -139,40 +186,70 @@ function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolea
       for (let i = 0; i < BEATS.length && !stop.v; i++) {
         setBeat(i);
         if (soundRef.current) tone(i);
+        const b = BEATS[i];
         const words = [...(stage.current?.querySelectorAll<HTMLElement>(`[data-beat="${i}"] .dv-word`) ?? [])];
+        const span = b.hold + (words.length - 1) * STAGGER + LEAVE;
+        stage.current
+          ?.querySelector<HTMLElement>(`[data-beat="${i}"]`)
+          ?.animate([{ transform: "scale(1)" }, { transform: "scale(1.08)" }], {
+            duration: span,
+            easing: CAMERA,
+            fill: "both",
+          });
         words.forEach((w, j) =>
           w.animate(
             [
-              { opacity: 0, transform: "translateY(28px) scale(0.98)", filter: "blur(14px)" },
-              { opacity: 1, transform: "none", filter: "blur(0)" },
+              { opacity: 0, transform: "translateY(30px)", filter: "blur(16px)" },
+              { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
             ],
-            { duration: 900, delay: j * 180, easing: EASE, fill: "both" },
+            { duration: RISE, delay: j * STAGGER, easing: EASE, fill: "both" },
           ),
         );
-        if (BEATS[i].sheets) {
-          stage.current?.querySelectorAll<HTMLElement>(".dv-sheet").forEach((s, j) =>
-            s.animate(
-              [
-                { opacity: 0, transform: `translate3d(${(j - 3) * 46}px, 40px, -1400px) rotateX(58deg) rotateZ(${(j - 3) * 7}deg)` },
-                { opacity: 0.9, offset: 0.35 },
-                { opacity: 0, transform: `translate3d(${(j - 3) * 120}px, -60px, 700px) rotateX(18deg) rotateZ(${(j - 3) * 12}deg)` },
-              ],
-              { duration: 2200, delay: j * 110, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "both" },
-            ),
-          );
+        if (b.sheets) {
+          const shot = sheets.current;
+          if (shot && gl.current) {
+            gl.current.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], {
+              duration: span + DARK,
+              easing: "ease-in-out",
+              fill: "both",
+            });
+            void shot.play(span + DARK);
+          } else {
+            stage.current?.querySelectorAll<HTMLElement>(".dv-sheet").forEach((sh, j) =>
+              sh.animate(
+                [
+                  { opacity: 0, transform: `translate3d(${(j - 3) * 46}px, 40px, -1400px) rotateX(58deg) rotateZ(${(j - 3) * 7}deg)` },
+                  { opacity: 0.9, offset: 0.35 },
+                  { opacity: 0, transform: `translate3d(${(j - 3) * 120}px, -60px, 700px) rotateX(18deg) rotateZ(${(j - 3) * 12}deg)` },
+                ],
+                { duration: span, delay: j * 110, easing: CAMERA, fill: "both" },
+              ),
+            );
+          }
         }
-        await wait(BEATS[i].hold + (words.length - 1) * 180, stop);
+        await wait(b.hold + (words.length - 1) * STAGGER, stop);
         if (stop.v) break;
         await Promise.all(
           words.map(
             (w) =>
-              w.animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(10px)" }], {
-                duration: 320,
-                easing: "ease-out",
-                fill: "both",
-              }).finished,
+              w.animate(
+                [
+                  { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0px)" },
+                  { opacity: 0, transform: "translateY(0) scale(1.06)", filter: "blur(12px)" },
+                ],
+                { duration: LEAVE, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "both" },
+              ).finished,
           ),
         ).catch(() => {});
+        // The screen is dark here, so compiling the WebGL scene can't be seen.
+        if (!sheets.current && buildSheets.current) {
+          try {
+            sheets.current = buildSheets.current();
+          } catch {
+            buildSheets.current = null; // no WebGL: the CSS sheets stand in
+          }
+        }
+        if (i < BEATS.length - 1) await wait(DARK, stop);
       }
       if (!stop.v) onClose();
     })();
@@ -213,6 +290,7 @@ function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolea
           </div>
         ) : (
           <>
+            <canvas ref={gl} className="dv__gl" aria-hidden="true" />
             <div className="dv__sheets" aria-hidden="true">
               {Array.from({ length: 7 }, (_, j) => (
                 <i key={j} className="dv-sheet" />
@@ -244,7 +322,7 @@ function Film({ onClose, sound, setSound }: { onClose: () => void; sound: boolea
             </code>
           ))}
         </pre>
-        <p className="dv__code-f">el.animate(rise, {"{"} duration: 900, easing: &quot;{EASE}&quot; {"}"})</p>
+        <p className="dv__code-f">el.animate(rise, {"{"} duration: {RISE}, easing: &quot;{EASE}&quot; {"}"})</p>
       </aside>
 
       <div className="dv__bar">
