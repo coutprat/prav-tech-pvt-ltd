@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { brief } from "@/lib/answers";
 import { guides } from "@/content/guides";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { CtaBand, PageHero, Rows, Section } from "@/components/pv/kit";
+import { CtaBand, PageHero, Rows, Section } from "@/components/site/kit";
 
 export const metadata: Metadata = pageMeta({
   title: "Buyer's Guides to Choosing an AI Development Company",

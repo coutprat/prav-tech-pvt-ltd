@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHero, Section, SectionHead } from "@/components/pv/kit";
+import { PageHero, Section, SectionHead } from "@/components/site/kit";
 import { navigation } from "@/data/navigation";
 import { site } from "@/content/site";
 
@@ -54,9 +54,9 @@ export default function NotFound() {
             </li>
           ))}
         </ul>
-        <p className="pv-body" style={{ marginTop: 40 }}>
+        <p className="body" style={{ marginTop: 40 }}>
           Looking for something that should be here? Write to{" "}
-          <a className="pv-link" href={`mailto:${site.enquiryEmail}`}>
+          <a className="arrow-link" href={`mailto:${site.enquiryEmail}`}>
             {site.enquiryEmail}
           </a>{" "}
           and tell us what you expected to find — a broken link is our problem to fix, not yours to

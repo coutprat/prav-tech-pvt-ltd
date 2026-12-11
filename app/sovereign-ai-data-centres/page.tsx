@@ -3,11 +3,11 @@ import { brief } from "@/lib/answers";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { weDo } from "@/content/wedo";
-import { BigSteps, CapWall, Statement, wallFromWeDo } from "@/components/pv/kit3";
-import { SovereignVisual } from "@/components/pv/LineVisuals";
+import { BigSteps, CapWall, Statement, wallFromWeDo } from "@/components/site/kit";
+import { SovereignVisual } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { Footprint } from "@/components/sections/Footprint";
-import { CapacityChart } from "@/components/sections/CapacityChart";
+import { Footprint } from "@/components/widgets/Footprint";
+import { CapacityChart } from "@/components/widgets/CapacityChart";
 import { stories, sovereignTests } from "@/content/sovereign";
 import { photonicsPhases } from "@/content/company";
 import {
@@ -17,10 +17,9 @@ import {
   nicConfigs,
   workloads,
 } from "@/content/interconnect";
-import { FilmSection, type Chapter } from "@/components/sections/FilmSection";
+import { FilmSection, type Chapter } from "@/components/site/Film";
 import { signatureVideo } from "@/content/media";
-import { Card, CtaBand, Faq, Figure, Grid, Note, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import "../photonics/photonics.css";
+import { Card, CtaBand, Faq, Figure, Grid, Note, PageHero, Section, SectionHead } from "@/components/site/kit";
 
 /**
  * The hall, and the argument over it.
@@ -74,7 +73,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const nn = (i: number) => String(i + 1).padStart(2, "0");
-const PHO = "var(--acc-pho)";
+const PHO = "var(--amber)";
 
 /* ------------------------------------------- 800G switch port to ConnectX-8 */
 
@@ -162,10 +161,10 @@ export default function SovereignPage() {
         lede="A sovereign AI cluster means the compute, the data and the operator sit under Indian jurisdiction. That is a procurement and engineering problem long before it is a legal one — and most of it lands on the links between the GPUs."
         actions={
           <>
-            <Link className="btn-p" href="/start-a-project">
+            <Link className="btn btn--solid" href="/start-a-project">
               Send us the topology <span aria-hidden="true">→</span>
             </Link>
-            <a className="btn-g" href="#test">
+            <a className="btn btn--glass" href="#test">
               The four questions
             </a>
           </>
@@ -178,7 +177,7 @@ export default function SovereignPage() {
         id="sov-film"
         video={signatureVideo.sovereign}
         chapters={SOV_CHAPTERS}
-        accent="var(--acc-pho)"
+        accent="var(--amber)"
         label="Why the interconnect decides whether a sovereign AI cluster holds"
         caption="Illustrative visualisation. Not a Praverse facility — we supply and design in the interconnect, we do not operate data centres."
       />
@@ -219,7 +218,7 @@ export default function SovereignPage() {
           <CapWall items={interconnectGap.map((g) => ({ title: g.title, body: g.body, kicker: "The gap", colour: PHO }))} />
         </div>
         <p className="pho-small">
-          <Link className="pv-link" href="/photonics">
+          <Link className="arrow-link" href="/photonics">
             Reach by medium, at 800G and 1.6T <span aria-hidden="true">→</span>
           </Link>
         </p>
@@ -334,8 +333,8 @@ export default function SovereignPage() {
           <NicFigure />
         </Figure>
         <div className="pho-pair">
-          <h3 className="pv-h3">{nextLaneRate.title}</h3>
-          <p className="pv-body">{nextLaneRate.body}</p>
+          <h3 className="h-sm">{nextLaneRate.title}</h3>
+          <p className="body">{nextLaneRate.body}</p>
         </div>
       </Section>
 
@@ -358,7 +357,7 @@ export default function SovereignPage() {
           it. Phases 2 and 3 are plans, not facilities.
         </Note>
         <p className="pho-small">
-          <Link className="pv-link" href="/photonics">
+          <Link className="arrow-link" href="/photonics">
             The full photonics capability <span aria-hidden="true">→</span>
           </Link>
         </p>
@@ -381,8 +380,8 @@ export default function SovereignPage() {
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section accent="pho">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="09"
               eyebrow="Questions"

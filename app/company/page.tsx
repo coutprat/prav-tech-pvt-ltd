@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { brief } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
-import { PrismMark } from "@/components/pv/LineVisuals";
+import { PrismMark } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
-import { PersonCard } from "@/components/ui/PersonCard";
+import { PersonCard } from "@/components/widgets/PersonCard";
 import { company, ecosystem, founderStory, people } from "@/content/company";
-import { PraverseLockup } from "@/components/ui/PraverseLockup";
-import { Downloads } from "@/components/sections/Downloads";
+import { PraverseLockup } from "@/components/widgets/PraverseLockup";
+import { Downloads } from "@/components/widgets/Downloads";
 import { locations, site } from "@/content/site";
 import { openJobs } from "@/content/jobs";
-import { Footprint } from "@/components/sections/Footprint";
-import { TeamGrid } from "@/components/sections/TeamGrid";
-import { OriginFilm } from "@/components/sections/OriginFilm";
+import { Footprint } from "@/components/widgets/Footprint";
+import { TeamGrid } from "@/components/widgets/TeamGrid";
+import { OriginFilm } from "@/components/site/Film";
 import {
   Card,
   CtaBand,
@@ -22,8 +22,7 @@ import {
   PageHero,
   Section,
   SectionHead
-} from "@/components/pv/kit";
-import "./company.css";
+} from "@/components/site/kit";
 
 export const metadata: Metadata = pageMeta({
   title: "Company",
@@ -87,14 +86,14 @@ export default function CompanyPage() {
               </>
             }
           />
-          <div className="pv-offset">
+          <div className="offset">
             <div>
               {founderStory.map((p) => (
-                <p className="pv-body co-p" key={p.slice(0, 40)}>
+                <p className="body co-p" key={p.slice(0, 40)}>
                   {p}
                 </p>
               ))}
-              <p className="pv-body pv-ink co-p">
+              <p className="body ink co-p">
                 {company.principle}
               </p>
             </div>
@@ -188,7 +187,7 @@ export default function CompanyPage() {
         <Grid cols={2}>
           <Card n="Headquarters" title={company.hq} accent="white">
             <p>
-              <a className="pv-link" href={`mailto:${site.enquiryEmail}`}>
+              <a className="arrow-link" href={`mailto:${site.enquiryEmail}`}>
                 {site.enquiryEmail}
               </a>
             </p>

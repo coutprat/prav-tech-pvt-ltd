@@ -3,17 +3,17 @@ import { brief } from "@/lib/answers";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { weDo } from "@/content/wedo";
-import { BigSteps, CapWall, Statement, wallFromWeDo } from "@/components/pv/kit3";
-import { AgentVisual } from "@/components/pv/LineVisuals";
-import { IndustriesBento } from "@/components/pv/IndustriesBento";
+import { BigSteps, CapWall, Statement, wallFromWeDo } from "@/components/site/kit";
+import { AgentVisual } from "@/components/site/Visual";
+import { IndustriesBento } from "@/components/site/Bento";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { FilmSection, type Chapter } from "@/components/sections/FilmSection";
+import { FilmSection, type Chapter } from "@/components/site/Film";
 import { signatureVideo } from "@/content/media";
 import { agentTypes, capabilities } from "@/content/company";
 import { thesis } from "@/content/thesis";
 import { offers } from "@/content/offers";
-import { CtaBand, Faq, Figure, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { Flow } from "@/components/pv/Flow";
+import { CtaBand, Faq, Figure, PageHero, Section, SectionHead } from "@/components/site/kit";
+import { Flow } from "@/components/site/Flow";
 
 /**
  * The signature, as film rather than as a console mockup.
@@ -79,8 +79,8 @@ export const metadata: Metadata = pageMeta({
   og: "enterprise-ai",
 });
 
-const A = "var(--acc-ent-bright)";
-const ENT = "var(--acc-ent)";
+const A = "var(--violet)";
+const ENT = "var(--violet)";
 
 export default function EnterpriseAIPage() {
   return (
@@ -97,10 +97,10 @@ export default function EnterpriseAIPage() {
         lede="Agents, copilots, search and production ML for any business that runs on documents and decisions. Ours read, check and draft — then stop at a named person, and write down who decided."
         actions={
           <>
-            <Link className="btn-p" href="/start-a-project">
+            <Link className="btn btn--solid" href="/start-a-project">
               Scope a pilot <span aria-hidden="true">→</span>
             </Link>
-            <a className="btn-g" href="#build">
+            <a className="btn btn--glass" href="#build">
               What we build
             </a>
           </>
@@ -112,7 +112,7 @@ export default function EnterpriseAIPage() {
         id="ea-film"
         video={signatureVideo.enterpriseAi}
         chapters={EA_CHAPTERS}
-        accent="var(--acc-ent-bright)"
+        accent="var(--violet)"
         label="An agent run: what it reads, that it stops at a human reviewer, and what is recorded"
         caption="Illustrative run. Documents, counts and timings are generic examples."
       />
@@ -237,19 +237,19 @@ export default function EnterpriseAIPage() {
             ]}
           />
         </Figure>
-        <div className="pv-offset">
+        <div className="offset">
           <div>
             {thesis.body.map((para) => (
-              <p className="pv-body pv-thesis-p" key={para.slice(0, 32)}>
+              <p className="body para" key={para.slice(0, 32)}>
                 {para}
               </p>
             ))}
-            <p className="pv-body pv-ink pv-thesis-p">
+            <p className="body ink para">
               {thesis.closing.text}{" "}
-              <span className="pv-serif">{thesis.closing.note}</span>
+              <span className="em">{thesis.closing.note}</span>
             </p>
-            <p className="pv-thesis-p">
-              <Link className="pv-link" href={thesis.closing.href}>
+            <p className="para">
+              <Link className="arrow-link" href={thesis.closing.href}>
                 {thesis.closing.cta} <span aria-hidden="true">→</span>
               </Link>
             </p>
@@ -303,8 +303,8 @@ export default function EnterpriseAIPage() {
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section accent="ent">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="07"
               eyebrow="Questions"

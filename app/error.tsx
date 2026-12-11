@@ -84,10 +84,10 @@ export default function Error({
       </p>
 
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
-        <button className="btn btn-primary" type="button" onClick={reset}>
+        <button className="btn btn--solid" type="button" onClick={reset}>
           Try again
         </button>
-        <Link className="btn btn-ghost" href="/">
+        <Link className="btn btn--glass" href="/">
           Go to the homepage
         </Link>
       </div>

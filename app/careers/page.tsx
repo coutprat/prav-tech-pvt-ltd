@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { brief } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
-import { PrismMark } from "@/components/pv/LineVisuals";
+import { PrismMark } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { CapWall } from "@/components/pv/kit3";
-import { ApplyForm } from "@/components/sections/ApplyForm";
+import { PageHero, Section, SectionHead } from "@/components/site/kit";
+import { CapWall } from "@/components/site/kit";
+import { ApplyForm } from "@/components/widgets/ApplyForm";
 import { company } from "@/content/company";
 import { site } from "@/content/site";
 import { openJobs } from "@/content/jobs";
-import "./careers.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Careers",
@@ -114,10 +113,10 @@ export default function CareersPage() {
         actions={
           openJobs.length > 0 ? (
             <>
-              <a className="btn-p" href="#roles">
+              <a className="btn btn--solid" href="#roles">
                 See open roles <span aria-hidden="true">→</span>
               </a>
-              <a className="btn-g" href="#apply">
+              <a className="btn btn--glass" href="#apply">
                 Apply
               </a>
             </>
@@ -145,9 +144,9 @@ export default function CareersPage() {
         />
 
         {openJobs.length === 0 ? (
-          <p className="pv-lede cr-empty">
+          <p className="lede cr-empty">
             No roles are open at the moment. If you think we should make one for you, write to{" "}
-            <a className="pv-link" href={`mailto:${site.careersEmail}`}>
+            <a className="arrow-link" href={`mailto:${site.careersEmail}`}>
               {site.careersEmail}
             </a>{" "}
             and tell us what you would build.
@@ -155,17 +154,17 @@ export default function CareersPage() {
         ) : (
           <ul className="cr-jobs">
             {openJobs.map((j) => (
-              <li className="cr-job pv-rise" id={j.id} key={j.id}>
+              <li className="cr-job rise" id={j.id} key={j.id}>
                 <div className="cr-job-head">
                   <div>
                     <h3 className="cr-job-title">{j.title}</h3>
-                    <ul className="pv-chips" aria-label="Role details">
+                    <ul className="chips" aria-label="Role details">
                       <li>{j.type}</li>
                       <li>{j.workplace}</li>
                       <li>{j.location}</li>
                     </ul>
                   </div>
-                  <a className="btn-g" href="#apply">
+                  <a className="btn btn--glass" href="#apply">
                     Apply
                   </a>
                 </div>
@@ -236,8 +235,8 @@ export default function CareersPage() {
 
       {/* ----------------------------------------------------------- apply */}
       <Section id="apply" accent="white">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="03"
               eyebrow="Apply"
