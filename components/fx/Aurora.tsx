@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The sky behind the whole site: curtains of aurora in the logo's teal and
- * blue, drawn by one fragment shader on a half-resolution canvas.
+ * The sky behind the whole site: curtains of aurora in warm gold and
+ * copper, drawn by one fragment shader on a half-resolution canvas.
  *
  * It leans toward the pointer and drifts in hue as the page scrolls. Without
  * WebGL, or for a reader who asked for less motion, the CSS gradient on
@@ -28,7 +28,7 @@ float noise(vec2 p){
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(17.,9.);a*=.5;}return v;}
 
 vec3 palette(float t){
-  vec3 teal=vec3(.37,.88,.78),blue=vec3(.30,.58,1.),violet=vec3(.63,.50,1.),rose=vec3(1.,.45,.70);
+  vec3 teal=vec3(.88,.68,.33),blue=vec3(.76,.50,.31),violet=vec3(.91,.84,.69),rose=vec3(.93,.55,.36);
   t=fract(t);
   if(t<.33)return mix(teal,blue,t/.33);
   if(t<.66)return mix(blue,violet,(t-.33)/.33);
@@ -38,7 +38,7 @@ vec3 palette(float t){
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes;
   vec2 p=(gl_FragCoord.xy-.5*uRes)/uRes.y;
-  vec3 col=mix(vec3(.012,.018,.045),vec3(.03,.05,.12),smoothstep(0.,1.,uv.y));
+  vec3 col=mix(vec3(.026,.026,.027),vec3(.044,.042,.040),smoothstep(0.,1.,uv.y));
 
   float t=uTime*.06;
   for(int i=0;i<4;i++){
@@ -53,11 +53,11 @@ void main(){
     rays*=.6+.4*noise(vec2(x*40.,t*6.));
     float a=edge*fall*rays;
     vec3 c=palette(.08+fi*.17+uScroll*.55+y*.35);
-    col+=c*a*(.5-fi*.06);
+    col+=c*a*(.2-fi*.03); // kept low: gold light on black, not a sepia sky
   }
 
   float d=distance(uv,uMouse);
-  col+=palette(uScroll*.55+.2)*exp(-d*d*9.)*.22;
+  col+=palette(uScroll*.55+.2)*exp(-d*d*9.)*.08;
 
   vec2 sp=gl_FragCoord.xy;
   float s=hash(floor(sp));

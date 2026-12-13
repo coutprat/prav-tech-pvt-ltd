@@ -6,16 +6,19 @@
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --bg: #04060c;
-  --ink: #f3f7fc;
-  --ink-2: #c0cbdb;
-  --ink-3: #94a1b5;
-  --teal: #5fe0c8;
-  --blue: #5aa2ff;
-  --violet: #a08cff;
-  --emerald: #4fe3a1;
-  --sky: #5cc8ff;
-  --amber: #ffb866;
+  --bg: #0c0c0d;
+  --ink: #f6f3ee;
+  --ink-2: #cdc9c2;
+  --ink-3: #9d9890;
+  /* Black and warm gold. The old names stay so every rule keeps working:
+     --teal is the main gold accent; the four lines are gold, copper,
+     champagne and ember. */
+  --teal: #e0ae55;
+  --blue: #c9a46a;
+  --violet: #e6b04a;
+  --emerald: #c27f50;
+  --sky: #e9d7b0;
+  --amber: #ee8c5c;
   --acc: var(--teal);
   --r: 28px;
   --wrap: 1240px;
@@ -101,7 +104,7 @@ svg {
 }
 
 ::selection {
-  background: rgba(95, 224, 200, 0.35);
+  background: rgba(224, 181, 95, 0.35);
 }
 
 .skip-link {
@@ -136,10 +139,10 @@ svg {
   z-index: -2;
   /* What a browser without WebGL, or a reader who asked for less motion, sees. */
   background:
-    radial-gradient(60% 45% at 22% 18%, rgba(95, 224, 200, 0.3), transparent 70%),
-    radial-gradient(55% 50% at 78% 12%, rgba(90, 162, 255, 0.32), transparent 70%),
-    radial-gradient(50% 45% at 55% 42%, rgba(160, 140, 255, 0.22), transparent 70%),
-    linear-gradient(180deg, #070b18 0%, #04060c 70%);
+    radial-gradient(60% 45% at 22% 18%, rgba(224, 181, 95, 0.12), transparent 70%),
+    radial-gradient(55% 50% at 78% 12%, rgba(229, 191, 116, 0.1), transparent 70%),
+    radial-gradient(50% 45% at 55% 42%, rgba(237, 211, 158, 0.07), transparent 70%),
+    linear-gradient(180deg, #10100f 0%, #080808 70%);
 }
 .aurora canvas {
   width: 100%;
@@ -170,14 +173,16 @@ svg {
   border-radius: var(--r);
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.045) 38%,
-    rgba(255, 255, 255, 0.025) 100%
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(20, 19, 18, 0.35) 38%,
+    rgba(12, 12, 13, 0.45) 100%
   );
-  -webkit-backdrop-filter: blur(26px) saturate(175%);
-  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(120%);
+  backdrop-filter: blur(26px) saturate(120%);
+  /* smoked glass with a faint gold edge */
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(236, 196, 120, 0.34),
+    inset 0 0 0 1px rgba(224, 174, 85, 0.08),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05),
     inset 0 0 28px rgba(255, 255, 255, 0.035),
     0 40px 90px -30px rgba(0, 0, 0, 0.75),
@@ -224,12 +229,12 @@ svg {
   position: relative;
 }
 .glass--thick {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06) 45%, rgba(8, 12, 24, 0.35));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06) 45%, rgba(17, 16, 15, 0.35));
   -webkit-backdrop-filter: blur(40px) saturate(190%);
   backdrop-filter: blur(40px) saturate(190%);
 }
 .glass--dark {
-  background: linear-gradient(135deg, rgba(10, 16, 32, 0.72), rgba(6, 9, 18, 0.6));
+  background: linear-gradient(135deg, rgba(22, 21, 20, 0.72), rgba(13, 12, 11, 0.6));
 }
 
 /* Pointer tilt (components/fx/Tilt.tsx writes --rx/--ry/--mx/--my). */
@@ -359,16 +364,16 @@ svg {
   scale: 0.97;
 }
 .btn--solid {
-  color: #04121a;
-  background: linear-gradient(120deg, #ffffff, #bff5ea 45%, var(--teal));
+  color: #100f0e;
+  background: linear-gradient(120deg, #ffffff, #f3e2c1 45%, var(--teal));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 40px -10px rgba(95, 224, 200, 0.65);
+    0 12px 40px -10px rgba(224, 181, 95, 0.65);
 }
 .btn--solid:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 18px 50px -8px rgba(95, 224, 200, 0.85);
+    0 18px 50px -8px rgba(224, 181, 95, 0.85);
 }
 .btn--glass {
   color: var(--ink);
@@ -693,7 +698,7 @@ svg {
   height: 720px;
   margin: -360px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(150, 225, 255, 0.2), rgba(120, 160, 255, 0.07) 45%, transparent 70%);
+  background: radial-gradient(closest-side, rgba(238, 214, 167, 0.2), rgba(233, 203, 142, 0.07) 45%, transparent 70%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.6s;
@@ -750,8 +755,8 @@ svg {
     linear-gradient(
       115deg,
       transparent 20%,
-      rgba(95, 224, 200, 0.14) 36%,
-      rgba(160, 140, 255, 0.16) 46%,
+      rgba(224, 181, 95, 0.14) 36%,
+      rgba(237, 211, 158, 0.16) 46%,
       rgba(255, 184, 102, 0.1) 54%,
       transparent 70%
     );
@@ -780,8 +785,8 @@ svg {
   position: absolute;
   inset: -60% -50% 0 -50%;
   background-image:
-    linear-gradient(rgba(95, 224, 200, 0.34) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(90, 162, 255, 0.3) 1px, transparent 1px);
+    linear-gradient(rgba(224, 181, 95, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 191, 116, 0.3) 1px, transparent 1px);
   background-size: 72px 72px;
   transform: rotateX(74deg);
   transform-origin: 50% 100%;
@@ -798,17 +803,17 @@ svg {
   position: absolute;
   inset: -22%;
   border-radius: 50%;
-  border: 1px solid rgba(95, 224, 200, 0.4);
+  border: 1px solid rgba(224, 181, 95, 0.4);
   border-left-color: transparent;
-  border-bottom-color: rgba(90, 162, 255, 0.15);
-  box-shadow: 0 0 18px rgba(95, 224, 200, 0.18);
+  border-bottom-color: rgba(229, 191, 116, 0.15);
+  box-shadow: 0 0 18px rgba(224, 181, 95, 0.18);
   transform: translateZ(138px);
   animation: ring-spin 14s linear infinite;
   pointer-events: none;
 }
 .stack__ring--b {
   inset: -36%;
-  border-color: rgba(160, 140, 255, 0.32);
+  border-color: rgba(237, 211, 158, 0.32);
   border-right-color: transparent;
   border-top-color: transparent;
   border-style: dashed;
@@ -825,11 +830,11 @@ svg {
   position: absolute;
   inset: -4%;
   border-radius: 30px;
-  border: 1px solid rgba(190, 245, 255, 0.85);
-  background: linear-gradient(135deg, rgba(95, 224, 200, 0.1), transparent 60%);
+  border: 1px solid rgba(245, 230, 200, 0.85);
+  background: linear-gradient(135deg, rgba(224, 181, 95, 0.1), transparent 60%);
   box-shadow:
-    0 0 24px rgba(95, 224, 200, 0.55),
-    inset 0 0 30px rgba(95, 224, 200, 0.18);
+    0 0 24px rgba(224, 181, 95, 0.55),
+    inset 0 0 30px rgba(224, 181, 95, 0.18);
   pointer-events: none;
   animation: scan-z 5.6s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
 }
@@ -859,13 +864,13 @@ svg {
   font-family: var(--font-jbmono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.16em;
-  color: rgba(200, 235, 255, 0.55);
+  color: rgba(230, 228, 225, 0.55);
 }
 .hudframe__c {
   position: absolute;
   width: 18px;
   height: 18px;
-  border: 1px solid rgba(160, 230, 255, 0.5);
+  border: 1px solid rgba(240, 218, 175, 0.5);
 }
 .hudframe__c[data-c="tl"] {
   left: 0;
@@ -912,7 +917,7 @@ svg {
 .hudframe__rail {
   width: 1px;
   height: 120px;
-  background: rgba(160, 230, 255, 0.18);
+  background: rgba(240, 218, 175, 0.18);
 }
 .hudframe__rail i {
   display: block;
@@ -1158,7 +1163,7 @@ svg {
   position: absolute;
   inset: -8%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(95, 224, 200, 0.22), rgba(90, 162, 255, 0.08) 50%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(224, 181, 95, 0.22), rgba(229, 191, 116, 0.08) 50%, transparent 75%);
   transform: translateZ(-60px);
   filter: blur(20px);
 }
@@ -1282,7 +1287,7 @@ svg {
   height: 100%;
   object-fit: cover;
   border-radius: calc(var(--r) - 8px);
-  background: #0a0f1c;
+  background: #141312;
 }
 .film__title {
   position: absolute;
@@ -1453,9 +1458,9 @@ svg {
   place-items: center;
   font-family: var(--font-mono);
   font-size: 14px;
-  color: #04121a;
+  color: #100f0e;
   background: linear-gradient(135deg, #fff, var(--teal));
-  box-shadow: 0 0 26px rgba(95, 224, 200, 0.7);
+  box-shadow: 0 0 26px rgba(224, 181, 95, 0.7);
 }
 .step p {
   color: var(--ink-2);
@@ -1496,7 +1501,7 @@ svg {
   aspect-ratio: 4 / 5;
   border-radius: 18px;
   overflow: hidden;
-  background: #0b1222;
+  background: #181715;
 }
 .person__photo img {
   width: 100%;
@@ -1626,7 +1631,7 @@ svg {
   height: 56px;
   display: grid;
   place-items: center;
-  color: #6df0a6;
+  color: #e5c178;
 }
 .wa:hover {
   color: #fff;
@@ -1653,7 +1658,7 @@ svg {
   --paper: rgba(255, 255, 255, 0.035);
   --paper-2: rgba(255, 255, 255, 0.06);
   --paper-3: rgba(255, 255, 255, 0.09);
-  --navy: #0a1020;
+  --navy: #161514;
   --on-navy: #fff;
   --r-sm: 10px;
   --r-md: 16px;
@@ -2742,7 +2747,7 @@ a.card {
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: rgba(14, 18, 28, 0.85);
+  background: rgba(22, 21, 20, 0.85);
   color: #fff;
   font: 600 11px var(--font-sora), sans-serif;
   text-decoration: none;
@@ -2831,7 +2836,7 @@ a.card {
   /* smoked glass, same family as the liquid controls */
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)),
-    rgba(10, 16, 28, 0.55);
+    rgba(20, 19, 18, 0.55);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
   backdrop-filter: blur(10px) saturate(1.4);
   box-shadow:
@@ -2853,12 +2858,12 @@ a.card {
   /* a drop of clear glass: bright rim, soft caustic underneath */
   background:
     radial-gradient(70% 55% at 35% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%),
-    radial-gradient(80% 60% at 60% 85%, rgba(95, 224, 200, 0.35), rgba(95, 224, 200, 0) 70%),
-    rgba(220, 232, 245, 0.55);
+    radial-gradient(80% 60% at 60% 85%, rgba(224, 181, 95, 0.35), rgba(224, 181, 95, 0) 70%),
+    rgba(234, 233, 231, 0.55);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.55),
-    inset 0 -2px 4px rgba(10, 20, 40, 0.25),
-    0 3px 8px rgba(4, 10, 20, 0.55);
+    inset 0 -2px 4px rgba(26, 25, 24, 0.25),
+    0 3px 8px rgba(13, 12, 11, 0.55);
   transition:
     translate 0.42s cubic-bezier(0.34, 1.4, 0.5, 1),
     width 0.2s var(--ease-out);
@@ -2870,7 +2875,7 @@ a.card {
 .devswitch[aria-checked="true"] .devswitch__track {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02)),
-    color-mix(in srgb, var(--teal) 42%, rgba(10, 16, 28, 0.55));
+    color-mix(in srgb, var(--teal) 42%, rgba(20, 19, 18, 0.55));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 0 0 1px color-mix(in srgb, var(--teal) 55%, transparent),
@@ -2905,7 +2910,7 @@ html.dv-touring #main {
   backface-visibility: hidden;
   will-change: transform;
   border-radius: 28px;
-  background: linear-gradient(180deg, #0b1427, #070d1a 60%, #0a1222);
+  background: linear-gradient(180deg, #1a1918, #111110 60%, #171615);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
     0 60px 160px -40px rgba(0, 0, 0, 0.9);
@@ -2932,7 +2937,7 @@ html.dv-touring footer {
   inset: 0;
   z-index: -1;
   /* the dark surround and a soft vignette: the sheet sits in space */
-  background: radial-gradient(130% 100% at 50% 45%, rgba(3, 6, 12, 0) 35%, rgba(2, 4, 9, 0.85) 100%);
+  background: radial-gradient(130% 100% at 50% 45%, rgba(8, 8, 7, 0) 35%, rgba(6, 6, 5, 0.85) 100%);
   animation: dv-in 0.5s ease both;
 }
 html.dv-touring body::before {
@@ -2940,7 +2945,7 @@ html.dv-touring body::before {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: #03060c;
+  background: #080807;
   animation: dv-in 0.6s ease both;
 }
 @keyframes dv-in {
@@ -3026,7 +3031,7 @@ html[data-dev="on"] .eyebrow::before {
   gap: 12px;
   padding: 6px 8px 6px 12px;
   border-radius: 999px;
-  background: rgba(8, 12, 20, 0.78);
+  background: rgba(15, 14, 13, 0.78);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);

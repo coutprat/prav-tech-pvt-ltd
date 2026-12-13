@@ -211,7 +211,7 @@ export function startLiquid(
 }
 
 export const TINT = {
-  teal: [95, 224, 200] as [number, number, number],
-  sky: [92, 200, 255] as [number, number, number],
-  violet: [160, 140, 255] as [number, number, number],
+  teal: [224, 174, 85] as [number, number, number],
+  sky: [233, 215, 176] as [number, number, number],
+  violet: [194, 127, 80] as [number, number, number],
 };
