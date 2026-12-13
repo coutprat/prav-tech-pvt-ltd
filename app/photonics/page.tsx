@@ -4,18 +4,16 @@ import type { CSSProperties } from "react";
 import { pageMeta } from "@/lib/seo";
 import { weDo } from "@/content/wedo";
 import Link from "next/link";
-import { BigNums, BigSteps, CapWall, wallFromWeDo } from "@/components/pv/kit3";
-import { PhotonicsVisual } from "@/components/pv/LineVisuals";
+import { BigNums, BigSteps, CapWall, wallFromWeDo } from "@/components/site/kit";
+import { PhotonicsVisual } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { PhotonicsHero } from "@/components/sections/PhotonicsHero";
-import { ModuleSection } from "@/components/sections/ModuleSection";
-import { ReachFinder } from "@/components/sections/ReachFinder";
-import { CapacityHubs } from "@/components/sections/CapacityHubs";
-import { CapacityChart } from "@/components/sections/CapacityChart";
-import { SpecTable } from "@/components/ui/primitives";
-import { Verify } from "@/components/ui/Verify";
+import { PhotonicsFilm } from "@/components/site/Film";
+import { ReachFinder } from "@/components/widgets/ReachFinder";
+import { CapacityHubs } from "@/components/widgets/CapacityHubs";
+import { CapacityChart } from "@/components/widgets/CapacityChart";
+import { SpecTable } from "@/components/widgets/primitives";
+import { Verify } from "@/components/widgets/Verify";
 import { locations } from "@/content/site";
-import { photonicsFrames } from "@/content/media";
 import {
   formFactors,
   photonicsPhases,
@@ -37,9 +35,8 @@ import {
   testTools,
   transceiverFacts,
 } from "@/content/interconnect";
-import { CtaBand, Faq, Figure, Note, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { Flow } from "@/components/pv/Flow";
-import "./photonics.css";
+import { CtaBand, Faq, Figure, Note, PageHero, Section, SectionHead } from "@/components/site/kit";
+import { Flow } from "@/components/site/Flow";
 
 export const metadata: Metadata = pageMeta({
   title: "Photonics & AI Data Centres",
@@ -50,7 +47,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const A = "var(--acc-pho-ink)";
-const PHO = "var(--acc-pho)";
+const PHO = "var(--amber)";
 
 /** Short node titles for the delivery figure; the body is the content text. */
 const STEP_TITLE: Record<string, string> = {
@@ -153,10 +150,10 @@ export default function PhotonicsPage() {
         lede="An AI cluster is only as fast as the links between its GPUs. We are an India-based partner for the copper and optical interconnect that carries that traffic: supplied and designed in today with our US technology partner, with the capability to manufacture it here built in stages."
         actions={
           <>
-            <Link className="btn-p" href="/start-a-project">
+            <Link className="btn btn--solid" href="/start-a-project">
               Plan a cluster <span aria-hidden="true">→</span>
             </Link>
-            <a className="btn-g" href="#reach">
+            <a className="btn btn--glass" href="#reach">
               Find your reach
             </a>
           </>
@@ -164,7 +161,7 @@ export default function PhotonicsPage() {
         meta={["800G today · 1.6T next", "Copper and optics", "Ethernet and InfiniBand"]}
         visual={<PhotonicsVisual />}
       />
-      <PhotonicsHero frames={photonicsFrames} />
+      <PhotonicsFilm />
 
       {/* ----------------------------------------------------------- opener */}
       <Section tight accent="pho">
@@ -204,10 +201,10 @@ export default function PhotonicsPage() {
         </div>
 
         <div className="pho-gap">
-          <h3 className="pv-h3">
+          <h3 className="h-sm">
             How far, how fast? Find your starting point.
           </h3>
-          <p className="pv-body pho-intro">
+          <p className="body pho-intro">
             Pick a distance, a speed and what you are optimising for. The answer
             comes from the same published reach figures; it is the start of a
             conversation, not a design.
@@ -231,8 +228,6 @@ export default function PhotonicsPage() {
           />
         </div>
       </Section>
-
-      <ModuleSection />
 
       {/* -------------------------------------------------------- portfolio */}
       <Section accent="pho">
@@ -259,7 +254,7 @@ export default function PhotonicsPage() {
         <div className="pho-pair">
           <div>
             <h3 className="pho-k">Form factors</h3>
-            <ul className="pv-chips">
+            <ul className="chips">
               {formFactors.map((f) => (
                 <li key={f}>{f}</li>
               ))}
@@ -325,7 +320,7 @@ export default function PhotonicsPage() {
         <div className="pho-pair">
           <div>
             <h3 className="pho-k">Standards</h3>
-            <ul className="pv-chips">
+            <ul className="chips">
               {standards.map((f) => (
                 <li key={f}>{f}</li>
               ))}
@@ -333,7 +328,7 @@ export default function PhotonicsPage() {
           </div>
           <div>
             <h3 className="pho-k">{testTools.title}</h3>
-            <p className="pv-body">{testTools.body}</p>
+            <p className="body">{testTools.body}</p>
           </div>
         </div>
       </Section>
@@ -374,7 +369,7 @@ export default function PhotonicsPage() {
 
         <div className="pho-gap">
           <h3 className="pho-k">Engineering behind the link</h3>
-          <ul className="pv-chips">
+          <ul className="chips">
             {engineeringDepth.map((e) => (
               <li key={e}>{e}</li>
             ))}
@@ -458,8 +453,8 @@ export default function PhotonicsPage() {
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section accent="pho">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="09"
               eyebrow="Questions"

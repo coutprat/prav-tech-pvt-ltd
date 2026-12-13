@@ -1,5 +1,7 @@
 import { useId } from "react";
 
+// Brand colours: the founder's logo is teal-to-blue on every page. Keep these
+// literal values out of any palette change.
 /**
  * The Praverse mark: a P inside an orbit, with a tilted inner orbit passing
  * behind it and three nodes on the outer ring.

@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { brief } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { PageHero, Rows, Section, SectionHead } from "@/components/pv/kit";
+import { EnquiryForm } from "@/components/widgets/EnquiryForm";
+import { PageHero, Rows, Section, SectionHead } from "@/components/site/kit";
 import { company, howWeWork } from "@/content/company";
 import { site, whatsappHref } from "@/content/site";
-import "../contact/contact.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Start a project",

@@ -1,14 +1,14 @@
+import { LiquidCopy } from "@/components/fx/Liquid";
 import type { Metadata } from "next";
 import { brief, HOURS } from "@/lib/answers";
 import { pageMeta } from "@/lib/seo";
-import { PrismMark } from "@/components/pv/LineVisuals";
+import { PrismMark } from "@/components/site/Visual";
 import { PageJsonLd } from "@/components/seo/JsonLd";
-import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { Verify } from "@/components/ui/Verify";
-import { Card, Grid, PageHero, Section, SectionHead } from "@/components/pv/kit";
+import { EnquiryForm } from "@/components/widgets/EnquiryForm";
+import { Verify } from "@/components/widgets/Verify";
+import { Card, Grid, PageHero, Section, SectionHead } from "@/components/site/kit";
 import { company } from "@/content/company";
 import { locations, site, whatsappHref } from "@/content/site";
-import "./contact.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact",
@@ -62,6 +62,9 @@ export default function ContactPage() {
                 <dt>Enquiries</dt>
                 <dd>
                   <a href={`mailto:${site.enquiryEmail}`}>{site.enquiryEmail}</a>
+                  <div style={{ marginTop: 14 }}>
+                    <LiquidCopy text={site.enquiryEmail} label="Copy address" />
+                  </div>
                 </dd>
               </div>
               <div>

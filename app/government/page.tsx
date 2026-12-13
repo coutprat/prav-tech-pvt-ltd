@@ -6,11 +6,11 @@ import { PageJsonLd } from "@/components/seo/JsonLd";
 import { company } from "@/content/company";
 import { site } from "@/content/site";
 import { govFaq, govOffers, govPrinciples } from "@/content/government";
-import { Verify, isWithheld } from "@/components/ui/Verify";
-import { CtaBand, Faq, Figure, PageHero, Section, SectionHead } from "@/components/pv/kit";
-import { BigSteps, CapWall, Statement } from "@/components/pv/kit3";
-import { GovVisual } from "@/components/pv/LineVisuals";
-import { Flow } from "@/components/pv/Flow";
+import { Verify, isWithheld } from "@/components/widgets/Verify";
+import { CtaBand, Faq, Figure, PageHero, Section, SectionHead } from "@/components/site/kit";
+import { BigSteps, CapWall, Statement } from "@/components/site/kit";
+import { GovVisual } from "@/components/site/Visual";
+import { Flow } from "@/components/site/Flow";
 import type { VerifyId } from "@/content/verify";
 
 export const metadata: Metadata = pageMeta({
@@ -53,10 +53,10 @@ export default function GovernmentPage() {
         lede="Sovereign deployments, inspection intelligence, public-health platforms and document automation for departments, regulators and public-sector undertakings — engineered so that a named officer decides, the record is complete, and citizen data stays on the department's own infrastructure."
         actions={
           <>
-            <a className="btn-p" href={CAPABILITY}>
+            <a className="btn btn--solid" href={CAPABILITY}>
               Request a capability statement <span aria-hidden="true">→</span>
             </a>
-            <a className="btn-g" href={RFP}>
+            <a className="btn btn--glass" href={RFP}>
               Send us an RFP
             </a>
           </>
@@ -86,9 +86,9 @@ export default function GovernmentPage() {
             title: o.title,
             body: o.body,
             kicker: "Programme",
-            colour: "var(--gold)",
+            colour: "var(--teal)",
             extra: (
-              <Link className="pv-link" href={o.line.href}>
+              <Link className="arrow-link" href={o.line.href}>
                 {o.line.label} <span aria-hidden="true">→</span>
               </Link>
             ),
@@ -172,8 +172,8 @@ export default function GovernmentPage() {
 
       {/* ------------------------------------------------------ credentials */}
       <Section tone="raised">
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="04"
               eyebrow="For procurement"
@@ -202,22 +202,22 @@ export default function GovernmentPage() {
               <div>
                 <dt>Procurement contact</dt>
                 <dd>
-                  <a className="pv-link" href={RFP}>
+                  <a className="arrow-link" href={RFP}>
                     {site.enquiryEmail}
                   </a>
                 </dd>
               </div>
             </dl>
-            <p className="pv-body" style={{ marginTop: 28 }}>
+            <p className="body" style={{ marginTop: 28 }}>
               We do not claim empanelments, certifications or public-sector
               references we cannot show you. Our{" "}
-              <Link className="pv-link" href="/trust">
+              <Link className="arrow-link" href="/trust">
                 trust page
               </Link>{" "}
               sets out how we handle data and decisions today.
             </p>
-            <div className="pv-actions" style={{ marginTop: 28 }}>
-              <a className="btn-p" href={CAPABILITY}>
+            <div className="row" style={{ marginTop: 28 }}>
+              <a className="btn btn--solid" href={CAPABILITY}>
                 Request a capability statement <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -227,8 +227,8 @@ export default function GovernmentPage() {
 
       {/* ------------------------------------------------------------- FAQ */}
       <Section>
-        <div className="pv-split">
-          <div className="pv-sticky">
+        <div className="split">
+          <div className="sticky">
             <SectionHead
               index="05"
               eyebrow="Questions"
