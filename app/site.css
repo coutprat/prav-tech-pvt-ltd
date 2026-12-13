@@ -1910,6 +1910,10 @@ a:hover > .arr,
   height: auto;
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--acc) 70%, transparent));
 }
+/* the logo glows in its own teal, never the gold accent */
+.holoviz__art svg.mark {
+  filter: drop-shadow(0 0 14px rgba(95, 224, 200, 0.35));
+}
 .holoviz__ring {
   position: absolute;
   inset: -24%;
